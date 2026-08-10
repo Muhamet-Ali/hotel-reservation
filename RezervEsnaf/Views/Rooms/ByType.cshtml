@@ -1,0 +1,294 @@
+@using System.Text.Json
+@model RezervEsnaf.Models.Rooms.RoomAvailabilityFilterViewModel
+@{
+    var rooms = Model.Result?.Rooms ?? [];
+    var roomTypeName = Model.Result?.RoomTypeName;
+    var searchAction = Model.RoomTypeId > 0 ? "ByType" : "Search";
+    ViewData["Title"] = roomTypeName is null ? Localizer["AvailableRooms"] : Localizer["RoomTypeRoomsTitle", roomTypeName];
+}
+
+<section class="min-h-[calc(100svh-5rem)] px-6 py-16 md:py-24">
+    <div class="mx-auto max-w-[1320px]">
+
+        @* ============ HERO ============ *@
+        <p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">@Localizer["AvailableRooms"]</p>
+        <h1 class="mt-5 font-display text-5xl leading-none md:text-7xl">@(roomTypeName is null ? Localizer["FindAvailableRooms"] : Localizer["RoomTypeRoomsTitle", roomTypeName])</h1>
+        <p class="mt-6 max-w-2xl leading-7 text-muted">
+            @Localizer["AvailableRoomsDescription"]
+        </p>
+
+        @* ============ STICKY FILTER / SEARCH BAR ============ *@
+        <div id="filterBar" class="mt-10 border border-sand/20 bg-[#161412]/90 p-4 shadow-2xl shadow-black/40 backdrop-blur-md md:p-5">
+            <form id="roomFilterForm"
+                  asp-controller="Rooms"
+                  asp-action="@searchAction"
+                  method="get"
+                  class="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end md:gap-4">
+                @if (Model.RoomTypeId > 0)
+                {
+                    <input type="hidden" name="roomTypeId" value="@Model.RoomTypeId" />
+                }
+
+                @* Search *@
+                <div class="md:col-span-4">
+                    <label for="searchInput" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.18em] text-sand">
+                        @Localizer["Search"]
+                    </label>
+                    <div class="relative">
+                        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sand/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0a7.5 7.5 0 10-10.6 0 7.5 7.5 0 0010.6 0z" />
+                        </svg>
+                        <input id="searchInput"
+                               type="text"
+                               placeholder="@Localizer["RoomSearchPlaceholder"]"
+                               class="w-full border border-sand/25 bg-transparent py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-sand/40 outline-none transition focus:border-gold" />
+                    </div>
+                </div>
+
+                @* Check-in *@
+                <div class="md:col-span-2">
+                    <label for="checkInInput" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.18em] text-sand">
+                        @Localizer["CheckIn"]
+                    </label>
+                     <input id="checkInInput"
+                            type="date"
+                            name="checkInDate"
+                            value="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                            min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                            class="w-full border border-sand/25 bg-transparent py-2.5 px-3 text-sm text-white outline-none transition [color-scheme:dark] focus:border-gold" />
+                    <span asp-validation-for="CheckInDate" class="mt-1 block text-xs text-red-300"></span>
+                </div>
+
+                @* Check-out *@
+                <div class="md:col-span-2">
+                    <label for="checkOutInput" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.18em] text-sand">
+                        @Localizer["CheckOut"]
+                    </label>
+                     <input id="checkOutInput"
+                            type="date"
+                            name="checkOutDate"
+                            value="@Model.CheckOutDate.ToString("yyyy-MM-dd")"
+                            min="@Model.CheckInDate.AddDays(1).ToString("yyyy-MM-dd")"
+                            class="w-full border border-sand/25 bg-transparent py-2.5 px-3 text-sm text-white outline-none transition [color-scheme:dark] focus:border-gold" />
+                    <span asp-validation-for="CheckOutDate" class="mt-1 block text-xs text-red-300"></span>
+                </div>
+
+                @* Bed count *@
+                <div class="md:col-span-2">
+                    <label for="bedSelect" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.18em] text-sand">
+                        @Localizer["Beds"]
+                    </label>
+                    <select id="bedSelect"
+                            class="w-full appearance-none border border-sand/25 bg-transparent py-2.5 px-3 text-sm text-white outline-none transition focus:border-gold">
+                        <option value="" class="bg-[#1b1916]">@Localizer["Any"]</option>
+                        <option value="1" class="bg-[#1b1916]">@Localizer["OneBed"]</option>
+                        <option value="2" class="bg-[#1b1916]">@Localizer["TwoBeds"]</option>
+                        <option value="3" class="bg-[#1b1916]">@Localizer["ThreePlusBeds"]</option>
+                    </select>
+                </div>
+
+                @* Sort *@
+                <div class="md:col-span-1">
+                    <label for="sortSelect" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.18em] text-sand">
+                        @Localizer["Sort"]
+                    </label>
+                    <select id="sortSelect"
+                            class="w-full appearance-none border border-sand/25 bg-transparent py-2.5 px-3 text-sm text-white outline-none transition focus:border-gold">
+                        <option value="default" class="bg-[#1b1916]">@Localizer["DefaultSort"]</option>
+                        <option value="beds-asc" class="bg-[#1b1916]">@Localizer["BedsAscending"]</option>
+                        <option value="beds-desc" class="bg-[#1b1916]">@Localizer["BedsDescending"]</option>
+                        <option value="name-asc" class="bg-[#1b1916]">@Localizer["NameAscending"]</option>
+                    </select>
+                </div>
+
+                @* Search button *@
+                <div class="md:col-span-1">
+                    <button type="submit"
+                            class="w-full border border-gold/70 bg-gold py-2.5 text-sm font-semibold uppercase tracking-[.12em] text-[#161412] transition hover:bg-gold/90">
+                        @Localizer["Search"]
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-sand/10 pt-3">
+                <p id="resultsCount" class="text-xs text-sand/70">
+                    @Localizer["RoomsFound", rooms.Count]
+                </p>
+                <button type="button" id="resetFiltersBtn" class="text-xs font-semibold uppercase tracking-[.14em] text-gold/80 transition hover:text-gold">
+                    @Localizer["ResetFilters"]
+                </button>
+            </div>
+        </div>
+
+        @* ============ ROOM GRID ============ *@
+        @if (Model.Result is null)
+        {
+            <div class="mt-10 border border-red-700/40 px-6 py-6 text-red-300">
+                @Localizer["CorrectDatesAndSearchAgain"]
+            </div>
+        }
+        else if (rooms.Count == 0)
+        {
+            <div class="mt-14 border border-sand/20 px-6 py-16 text-center text-sand">
+                @Localizer["NoAvailableRoomsForDates"]
+            </div>
+        }
+        else
+        {
+            <div id="roomsGrid" class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3">
+                @foreach (var room in rooms)
+                {
+                    <a asp-controller="Rooms"
+                       asp-action="Detail"
+                       asp-route-id="@room.Id"
+                       asp-route-checkInDate="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                       asp-route-checkOutDate="@Model.CheckOutDate.ToString("yyyy-MM-dd")"
+                       class="room-card group relative flex flex-col overflow-hidden border border-sand/20 bg-[#1b1916] transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-2xl hover:shadow-black/50"
+                       data-name="@room.Name.ToLower()"
+                       data-room-number="@room.RoomNumber.ToString().ToLower()"
+                       data-beds="@room.BedCount"
+                       aria-label="@Localizer["ViewRoomDetailsLabel", room.Name, room.RoomNumber]">
+
+                        <div class="relative h-72 w-full overflow-hidden">
+                            @if (!string.IsNullOrWhiteSpace(room.ImageName))
+                            {
+                                <img class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                     src="~/Images/@room.ImageName"
+                                     alt="@room.Name"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="flex h-full items-center justify-center bg-sand/10 text-sm text-sand">
+                                    @Localizer["NoImageAvailable"]
+                                </div>
+                            }
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0"></div>
+                            <span class="absolute left-4 top-4 border border-gold/60 bg-black/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[.16em] text-gold backdrop-blur-sm">
+                                @Localizer["Room"] @room.RoomNumber
+                            </span>
+                        </div>
+
+                        <div class="flex flex-1 flex-col p-6">
+                            <p class="text-xs font-semibold uppercase tracking-[.18em] text-gold">@room.RoomTypeName</p>
+                            <h2 class="font-display text-3xl leading-tight md:text-4xl">@room.Name</h2>
+                            <p class="mt-3 flex-1 leading-7 text-muted">@room.Description</p>
+
+                            <div class="mt-5 flex items-baseline gap-3">
+                                @if (room.OldPrice.HasValue)
+                                {
+                                    <span class="text-sm text-muted line-through">@room.OldPrice.Value.ToString("N2") $</span>
+                                }
+                                <strong class="font-display text-3xl font-semibold text-gold">@room.NewPrice.ToString("N2") $</strong>
+                                <span class="text-xs text-muted">@Localizer["PerNight"]</span>
+                            </div>
+
+                            <div class="mt-5 flex items-center justify-between border-t border-sand/10 pt-4">
+                                <p class="flex items-center gap-2 text-sm text-sand">
+                                    <svg class="h-4 w-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M3 18v2M21 18v2M7 10V6a2 2 0 012-2h6a2 2 0 012 2v4" />
+                                    </svg>
+                                    @room.BedCount @(room.BedCount == 1 ? Localizer["Bed"] : Localizer["Beds"])
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+
+            <div id="noResults" class="mt-14 hidden border border-sand/20 px-6 py-16 text-center text-sand">
+                @Localizer["NoRoomsMatchSearch"]
+            </div>
+        }
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="odalar"
+           class="mt-14 inline-block font-semibold text-gold transition hover:text-white">
+            ← @Localizer["BackToRoomTypes"]
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const roomLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["RoomLower"].Value));
+            const roomsLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["RoomsLower"].Value));
+            const foundLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["FoundLower"].Value));
+            const grid = document.getElementById('roomsGrid');
+            if (!grid) return;
+
+            const cards = Array.from(grid.querySelectorAll('.room-card'));
+            const searchInput = document.getElementById('searchInput');
+            const bedSelect = document.getElementById('bedSelect');
+            const sortSelect = document.getElementById('sortSelect');
+            const resultsCount = document.getElementById('resultsCount');
+            const noResults = document.getElementById('noResults');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+            const checkInInput = document.getElementById('checkInInput');
+            const checkOutInput = document.getElementById('checkOutInput');
+
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                const bedFilter = bedSelect.value;
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const name = card.dataset.name || '';
+                    const roomNumber = card.dataset.roomNumber || '';
+                    const beds = parseInt(card.dataset.beds, 10);
+
+                    const matchesQuery = !query || name.includes(query) || roomNumber.includes(query);
+                    const matchesBeds =
+                        !bedFilter ||
+                        (bedFilter === '3' ? beds >= 3 : beds === parseInt(bedFilter, 10));
+
+                    const visible = matchesQuery && matchesBeds;
+                    card.classList.toggle('hidden', !visible);
+                    if (visible) visibleCount++;
+                });
+
+                resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? roomLabel : roomsLabel} ${foundLabel}`;
+                noResults.classList.toggle('hidden', visibleCount !== 0);
+                applySort();
+            }
+
+            function applySort() {
+                const value = sortSelect.value;
+                const sorted = [...cards].sort((a, b) => {
+                    if (value === 'beds-asc') return parseInt(a.dataset.beds) - parseInt(b.dataset.beds);
+                    if (value === 'beds-desc') return parseInt(b.dataset.beds) - parseInt(a.dataset.beds);
+                    if (value === 'name-asc') return a.dataset.name.localeCompare(b.dataset.name);
+                    return 0;
+                });
+                sorted.forEach(card => grid.appendChild(card));
+            }
+
+            function validateDates() {
+                if (checkInInput.value && checkOutInput.value && checkOutInput.value < checkInInput.value) {
+                    checkOutInput.value = checkInInput.value;
+                }
+                if (checkInInput.value) {
+                    checkOutInput.min = checkInInput.value;
+                }
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+            bedSelect.addEventListener('change', applyFilters);
+            sortSelect.addEventListener('change', applyFilters);
+            checkInInput.addEventListener('change', validateDates);
+            checkOutInput.addEventListener('change', validateDates);
+            resetFiltersBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                bedSelect.value = '';
+                sortSelect.value = 'default';
+                checkInInput.value = '';
+                checkOutInput.value = '';
+                applyFilters();
+            });
+
+            applyFilters();
+        })();
+    </script>
+}

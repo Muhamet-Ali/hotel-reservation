@@ -1,0 +1,202 @@
+@using System.Globalization
+
+<!doctype html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" class="scroll-smooth bg-[#141311]">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@Localizer["MetaDescription"]" />
+    <title>@ViewData["Title"] - Aurelia Bursa</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#141311',
+                        ivory: '#f4efe5',
+                        sand: '#d9c8aa',
+                        gold: '#b9965d',
+                        muted: '#b9ad9b',
+                        surface: '#f9f9f9',
+                        primary: '#000000',
+                        'primary-container': '#1c1b1b',
+                        'inverse-surface': '#2f3131',
+                        'on-primary': '#ffffff',
+                        'on-surface': '#1a1c1c',
+                        'on-surface-variant': '#444748',
+                        'surface-container-lowest': '#ffffff',
+                        'surface-container-high': '#e8e8e8',
+                        'secondary-fixed-dim': '#e1c299',
+                        'outline-variant': '#c4c7c7'
+                    },
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'Arial', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Arial', 'sans-serif'],
+                        detail: ['Plus Jakarta Sans', 'Arial', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'Arial', 'sans-serif']
+                    },
+                    spacing: {
+                        'section-gap': '120px',
+                        'margin-mobile': '24px',
+                        'container-max': '1440px',
+                        gutter: '32px',
+                        'margin-desktop': '80px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+
+    <style>
+        :focus-visible {
+            outline: 2px solid #b9965d;
+            outline-offset: 4px;
+        }
+
+        .header-scrolled {
+            background: rgba(20, 19, 17, .88);
+            backdrop-filter: blur(14px);
+            border-color: rgba(217, 200, 170, .15);
+        }
+
+        @@media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-ink font-sans font-medium text-ivory antialiased">
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition duration-300">
+        <div class="mx-auto flex h-20 max-w-[1780px] items-center justify-between px-6 lg:px-16">
+            <a asp-controller="Home" asp-action="Index" class="font-display text-3xl font-extrabold tracking-[.18em]" aria-label="@Localizer["AureliaHomePage"]">AURELIA</a>
+
+            <nav class="hidden items-center gap-10 text-sm font-semibold lg:flex" aria-label="@Localizer["MainNavigation"]">
+                <a class="hover:text-sand" asp-controller="Home" asp-action="Index" asp-fragment="ana-sayfa">@Localizer["Home"]</a>
+                <a class="hover:text-sand" asp-controller="Home" asp-action="Index" asp-fragment="odalar">@Localizer["Rooms"]</a>
+                <a class="hover:text-sand" asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">@Localizer["AboutUs"]</a>
+                <a class="hover:text-sand" asp-controller="Home" asp-action="Index" asp-fragment="galeri">@Localizer["Gallery"]</a>
+                <a class="hover:text-sand" asp-controller="Home" asp-action="Index" asp-fragment="iletisim">@Localizer["Contact"]</a>
+            </nav>
+
+            <div class="hidden items-center gap-4 lg:flex">
+                <partial name="_LanguageSelector" />
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Reservations" asp-action="MyReservations" class="text-sm font-semibold hover:text-gold">@Localizer["MyReservations"]</a>
+                    <span class="max-w-40 truncate text-sm text-sand">@User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="border border-sand/40 px-5 py-3 text-sm font-semibold hover:border-gold hover:text-gold">@Localizer["SignOut"]</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="text-sm font-semibold hover:text-gold">@Localizer["SignIn"]</a>
+                    <a asp-controller="Account" asp-action="Register" class="bg-gold px-6 py-3 text-sm font-semibold text-ink hover:bg-sand">@Localizer["CreateAccount"]</a>
+                }
+            </div>
+
+            <button id="menu-button" type="button" class="flex h-11 w-11 items-center justify-center lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="sr-only">@Localizer["OpenMenu"]</span>
+                <span class="text-2xl">☰</span>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" class="hidden border-t border-sand/20 bg-ink px-6 py-7 lg:hidden" aria-label="@Localizer["MobileNavigation"]">
+            <div class="flex flex-col gap-5">
+                <div class="mb-2">
+                    <partial name="_LanguageSelector" />
+                </div>
+
+                <a asp-controller="Home" asp-action="Index" asp-fragment="ana-sayfa">@Localizer["Home"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="odalar">@Localizer["Rooms"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">@Localizer["AboutUs"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="galeri">@Localizer["Gallery"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="iletisim">@Localizer["Contact"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="rezervasyon" class="mt-2 bg-gold px-5 py-3 text-center font-semibold text-ink">@Localizer["BookNow"]</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Reservations" asp-action="MyReservations">@Localizer["MyReservations"]</a>
+                    <span class="mt-2 text-sm text-sand">@User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="w-full border border-sand/40 px-5 py-3 text-left">@Localizer["SignOut"]</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">@Localizer["SignIn"]</a>
+                    <a asp-controller="Account" asp-action="Register">@Localizer["CreateAccount"]</a>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 pt-20">
+        @RenderBody()
+    </main>
+
+    <footer class="px-6 py-14">
+        <div class="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-3">
+            <div>
+                <p class="font-display text-3xl font-extrabold tracking-[.16em]">AURELIA</p>
+                <p class="mt-4 max-w-sm leading-7 text-muted">@Localizer["HotelDescription"]</p>
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">@Localizer["Explore"]</p>
+                <nav class="mt-4 flex flex-col gap-3" aria-label="@Localizer["FooterNavigation"]">
+                    <a href="#odalar">@Localizer["Rooms"]</a>
+                    <a href="#galeri">@Localizer["Gallery"]</a>
+                    <a href="#iletisim">@Localizer["Contact"]</a>
+                </nav>
+            </div>
+            <div>
+                <p>Instagram · Facebook</p>
+                <p class="mt-8 text-sm text-muted">@Localizer["AllRightsReserved"]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const header = document.querySelector('#site-header');
+            const menuButton = document.querySelector('#menu-button');
+            const mobileMenu = document.querySelector('#mobile-menu');
+
+            function updateHeader() {
+                header.classList.toggle('header-scrolled', window.scrollY > 24);
+            }
+
+            function toggleMenu(forceClosed = false) {
+                const willOpen = forceClosed ? false : mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !willOpen);
+                menuButton.setAttribute('aria-expanded', String(willOpen));
+                menuButton.querySelector('span:last-child').textContent = willOpen ? '×' : '☰';
+            }
+
+            menuButton.addEventListener('click', () => toggleMenu());
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => toggleMenu(true));
+            });
+
+            window.addEventListener('scroll', updateHeader, { passive: true });
+            updateHeader();
+        })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

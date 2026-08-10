@@ -1,0 +1,449 @@
+﻿<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aurelia Boutique Hotel - Room Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#2f3131",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#858383",
+                      "surface": "#f9f9f9",
+                      "inverse-on-surface": "#f1f1f1",
+                      "secondary-fixed-dim": "#e1c299",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-fixed-dim": "#e9c176",
+                      "surface-container-low": "#f3f3f3",
+                      "primary-fixed": "#e5e2e1",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#725a39",
+                      "on-surface-variant": "#444748",
+                      "on-secondary": "#ffffff",
+                      "background": "#f9f9f9",
+                      "on-primary-fixed": "#1c1b1b",
+                      "inverse-primary": "#c8c6c5",
+                      "surface-variant": "#e2e2e2",
+                      "tertiary": "#000000",
+                      "secondary-fixed": "#feddb3",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-secondary-fixed-variant": "#584324",
+                      "outline-variant": "#c4c7c7",
+                      "surface-dim": "#dadada",
+                      "on-surface": "#1a1c1c",
+                      "secondary-container": "#fbdbb0",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "primary": "#000000",
+                      "tertiary-fixed": "#ffdea5",
+                      "surface-container-high": "#e8e8e8",
+                      "on-error-container": "#93000a",
+                      "outline": "#747878",
+                      "tertiary-container": "#261900",
+                      "surface-bright": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eeeeee",
+                      "on-tertiary-fixed": "#261900",
+                      "on-tertiary-fixed-variant": "#5d4201",
+                      "on-secondary-container": "#765f3d",
+                      "primary-container": "#1c1b1b",
+                      "on-tertiary-container": "#a17f3b",
+                      "on-secondary-fixed": "#281801",
+                      "on-background": "#1a1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "section-gap": "120px",
+                      "stack-lg": "40px",
+                      "stack-sm": "8px",
+                      "margin-mobile": "24px",
+                      "container-max": "1440px",
+                      "gutter": "32px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Bodoni Moda"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Bodoni Moda"
+                      ],
+                      "headline-lg": [
+                              "Bodoni Moda"
+                      ],
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Bodoni Moda"
+                      ],
+                      "label-caps": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "80px",
+                              {
+                                      "lineHeight": "96px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.15em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .lightbox-active { overflow: hidden; }
+        .gallery-image { transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); cursor: pointer; }
+        .gallery-image:hover { transform: scale(1.03); }
+        .hairline-bottom { border-bottom: 1px solid rgba(210, 180, 140, 0.4); }
+        .hairline-top { border-top: 1px solid rgba(210, 180, 140, 0.4); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-fixed-dim selection:text-primary">
+<!-- Cinematic Hero Section -->
+<section class="relative w-full h-[80vh] md:h-screen flex flex-col">
+<div class="absolute inset-0 bg-primary z-0">
+<!-- ASP.NET MVC Model Data Integration: @Model.HeroImageUrl -->
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="Luxury boutique hotel room, 'Panorama Deluxe'. Cinematic wide shot of a master bedroom with panoramic city views through large floor-to-ceiling windows. Warm natural light, refined textures, dark charcoal and beige interior design. High-end editorial photography style. Professional lighting. 8k resolution." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBALvTXB1LSw-Mx1err_NghDSyaMPWbpYpofs9m3v6oEPCWpIdwnswjUn3DMGoy74fxBOsdTzuu4e3B0I0C-iEzJb2HMxy7LbNGeBAjHm_0r7mfxHANpGRUPsahyYWqO9G7b8OjT9NgRJ5eknql2okm3d1jcXrtbMX0XU1UA8lsK3hiaU6ea4Ax5y1rQP4JRHH63b6dqIrHGCv5QPaa8Nk5oflwgxppJUKwiNrWArOeYXkixCPxDzeA');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 p-margin-mobile md:p-margin-desktop">
+<a class="inline-flex items-center text-on-primary font-label-caps text-label-caps hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined mr-2 text-[16px]">arrow_back</span>
+                Back to Rooms
+            </a>
+</div>
+<div class="relative z-10 mt-auto p-margin-mobile md:p-margin-desktop md:pb-[120px] max-w-container-max mx-auto w-full">
+<div class="max-w-2xl">
+<!-- ASP.NET MVC Model Data Integration: @Model.RoomSubtitle -->
+<p class="font-label-caps text-label-caps text-secondary-fixed-dim mb-4 tracking-[0.2em] uppercase">PANORAMA DELUXE · ROOM P202</p>
+<!-- ASP.NET MVC Model Data Integration: @Model.RoomTitle -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg text-on-primary mb-6">Panorama Deluxe 202</h1>
+<div class="flex flex-wrap items-center gap-6 mb-8 text-on-primary/80 font-body-md text-body-md">
+<!-- ASP.NET MVC Model Data Integration: @Model.BedCount -->
+<div class="flex items-center">
+<span class="material-symbols-outlined mr-2">bed</span>
+                        2 Beds
+                    </div>
+<div class="w-1 h-1 bg-secondary-fixed-dim rounded-none"></div>
+<!-- ASP.NET MVC Model Data Integration: @Model.PricePerNight -->
+<div class="flex items-center font-serif italic">
+                        6,000 TL / night
+                    </div>
+</div>
+<button class="bg-primary-container text-on-primary font-label-caps text-label-caps px-8 py-4 rounded hover:bg-inverse-surface transition-colors border border-on-primary/20 hover:border-secondary-fixed-dim">
+                    Reserve This Room
+                </button>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Info & Gallery -->
+<div class="lg:col-span-8">
+<!-- Editorial Description -->
+<div class="mb-section-gap">
+<h2 class="font-headline-md text-headline-md mb-6">About This Room</h2>
+<!-- ASP.NET MVC Model Data Integration: @Model.Description -->
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8 max-w-3xl">
+                        Experience the epitome of refined luxury in the Panorama Deluxe. High above the city streets, this expansive suite offers breathtaking, uninterrupted views through dramatic floor-to-ceiling windows. Designed with a meticulous editorial eye, the space features bespoke furnishings, textural contrasts of dark charcoal and warm beige, and an atmosphere of serene exclusivity.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 hairline-top pt-6">
+<div class="flex justify-between hairline-bottom pb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Room Number</span>
+<span class="font-body-md text-body-md">P202</span>
+</div>
+<div class="flex justify-between hairline-bottom pb-4 md:ml-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Room Type</span>
+<span class="font-body-md text-body-md">Panorama Deluxe</span>
+</div>
+</div>
+</div>
+<!-- Three-Photo Gallery -->
+<div class="mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-1 h-auto md:h-[600px]">
+<!-- Main Left Image -->
+<div class="md:col-span-2 relative overflow-hidden h-[400px] md:h-full group bg-surface-container-high" onclick="openLightbox(0)">
+<!-- ASP.NET MVC Model Data Integration: @Model.GalleryImages[0] -->
+<img alt="Room overview" class="w-full h-full object-cover gallery-image" data-alt="Luxury boutique hotel room, 'Panorama Deluxe'. Cinematic wide shot of a master bedroom with panoramic city views through large floor-to-ceiling windows. Warm natural light, refined textures, dark charcoal and beige interior design. High-end editorial photography style. Professional lighting. 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBALvTXB1LSw-Mx1err_NghDSyaMPWbpYpofs9m3v6oEPCWpIdwnswjUn3DMGoy74fxBOsdTzuu4e3B0I0C-iEzJb2HMxy7LbNGeBAjHm_0r7mfxHANpGRUPsahyYWqO9G7b8OjT9NgRJ5eknql2okm3d1jcXrtbMX0XU1UA8lsK3hiaU6ea4Ax5y1rQP4JRHH63b6dqIrHGCv5QPaa8Nk5oflwgxppJUKwiNrWArOeYXkixCPxDzeA"/>
+</div>
+<!-- Right Stack -->
+<div class="grid grid-cols-1 gap-1 h-auto md:h-full">
+<div class="relative overflow-hidden h-[300px] md:h-[calc(50%-2px)] group bg-surface-container-high" onclick="openLightbox(1)">
+<!-- ASP.NET MVC Model Data Integration: @Model.GalleryImages[1] -->
+<img alt="Bathroom detail" class="w-full h-full object-cover gallery-image" data-alt="Close-up of a luxury hotel bathroom, marble surfaces, subtle gold fixtures, high-end toiletries, soft ambient lighting. Cinematic editorial style. 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqZAxhrCseHxp42OuMi-mAoo1yLPjmUsnSdKErD9dfwPzWTprYHdB0L8-NAVQciH_bVM7lnOjjUjkknBWIrVGvu4XYvrZqbQY7V1ialh_fyOXK0auLZmc2i-4SjW_E45H72rt4m6XmpAjMPs5S-MBaJX72sNSeIDY_iHWdi19VIKzoLbqbSwJduMO_Ei1VoG39AQgm7E9Yyr3cOwTn2nSqkn7a5mrbSrFNFNrnaQADv8NTQDLgR8ki"/>
+</div>
+<div class="relative overflow-hidden h-[300px] md:h-[calc(50%-2px)] group bg-surface-container-high" onclick="openLightbox(2)">
+<!-- ASP.NET MVC Model Data Integration: @Model.GalleryImages[2] -->
+<img alt="Room detail" class="w-full h-full object-cover gallery-image" data-alt="Detail of a boutique hotel room interior: a cozy reading nook with a designer armchair, a side table with a glass of water, and a warm lamp. Soft natural light, high-end textures. Cinematic editorial style. 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_t124-ZaYD_neXdTm3rsS35hWSmgtLuKHbbQAk48XH4mxkDVYqdAQWwu6B5GGmmSU0yRkno9x5HAZGSycWMhAQj3SpOyELdGa4CxG1WxgpPcfT6kyy_5b-wmW4NVDX7e_pPW4em1YB83hJ2IFbo6ALAnzJ7Fd7Wl14_zPjFHylc7s1dOQfKgsXwZqrg7Nori352K-1rcqDh07AafD4E1g8ySuHy1DS-k5EHe-hNeVybBFj3Tcv9fC"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Amenities List -->
+<div>
+<h3 class="font-headline-md text-headline-md mb-8">Amenities</h3>
+<!-- ASP.NET MVC Model Data Integration: foreach item in @Model.Amenities -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-6 gap-x-4">
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">wifi</span>
+<span>Free Wi-Fi</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">ac_unit</span>
+<span>Air Conditioning</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">bathtub</span>
+<span>Private Bathroom</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">location_city</span>
+<span>City View</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">restaurant</span>
+<span>Breakfast Included</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined font-light">smoke_free</span>
+<span>Non-Smoking</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Reservation Panel -->
+<div class="lg:col-span-4 mt-section-gap lg:mt-0 relative">
+<div class="sticky top-[120px] bg-surface-container-lowest border border-outline-variant/30 p-8">
+<!-- ASP.NET MVC Model Data Integration: Form Submission Target -->
+<form class="flex flex-col space-y-6" id="reservationForm" onsubmit="event.preventDefault();">
+<div class="flex justify-between items-baseline hairline-bottom pb-4">
+<span class="font-headline-md text-headline-md text-primary">6,000 TL</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">/ night</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2" for="checkin">Check-in</label>
+<input class="bg-transparent border-0 border-b border-secondary-fixed-dim/50 focus:ring-0 focus:border-secondary-fixed-dim font-body-md text-body-md p-2" id="checkin" onchange="calculatePrice()" type="date"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2" for="checkout">Check-out</label>
+<input class="bg-transparent border-0 border-b border-secondary-fixed-dim/50 focus:ring-0 focus:border-secondary-fixed-dim font-body-md text-body-md p-2" id="checkout" onchange="calculatePrice()" type="date"/>
+</div>
+</div>
+<div class="flex flex-col pt-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2" for="guests">Guests</label>
+<select class="bg-transparent border-0 border-b border-secondary-fixed-dim/50 focus:ring-0 focus:border-secondary-fixed-dim font-body-md text-body-md p-2" id="guests">
+<option value="1">1 Adult</option>
+<option selected="" value="2">2 Adults</option>
+<option value="3">3 Adults</option>
+</select>
+</div>
+<div class="hidden flex-col space-y-3 pt-6 hairline-top" id="priceBreakdown">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>6,000 TL x <span id="nightCount">0</span> nights</span>
+<span id="baseTotal">0 TL</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Taxes &amp; Fees</span>
+<span>Included</span>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md pt-4 hairline-top">
+<span>Total</span>
+<span class="text-primary" id="finalTotal">0 TL</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-label-caps text-label-caps py-4 px-6 hover:bg-inverse-surface transition-colors mt-8" type="submit">
+                            Reserve This Room
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Lightbox -->
+<div class="fixed inset-0 z-50 bg-primary/95 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center" id="lightbox">
+<button class="absolute top-6 right-6 text-on-primary hover:text-secondary-fixed-dim transition-colors z-50" onclick="closeLightbox()">
+<span class="material-symbols-outlined text-[32px]">close</span>
+</button>
+<div class="absolute top-6 left-6 text-on-primary font-label-caps text-label-caps tracking-widest z-50">
+<span id="lightbox-counter">1</span> / 3
+        </div>
+<button class="absolute left-4 md:left-12 text-on-primary hover:text-secondary-fixed-dim transition-colors z-50" onclick="changeImage(-1)">
+<span class="material-symbols-outlined text-[48px]">chevron_left</span>
+</button>
+<button class="absolute right-4 md:right-12 text-on-primary hover:text-secondary-fixed-dim transition-colors z-50" onclick="changeImage(1)">
+<span class="material-symbols-outlined text-[48px]">chevron_right</span>
+</button>
+<div class="w-full h-full max-w-6xl max-h-[80vh] p-4 flex items-center justify-center relative">
+<img alt="Gallery Image" class="max-w-full max-h-full object-contain shadow-2xl" id="lightbox-img" src=""/>
+</div>
+</div>
+<!-- Scripts -->
+<script>
+        // Reservation Calculation
+        const pricePerNight = 6000;
+
+        function calculatePrice() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const breakdown = document.getElementById('priceBreakdown');
+            
+            if (checkin && checkout) {
+                const date1 = new Date(checkin);
+                const date2 = new Date(checkout);
+                const diffTime = Math.abs(date2 - date1);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                
+                if (diffDays > 0 && date2 > date1) {
+                    const total = diffDays * pricePerNight;
+                    document.getElementById('nightCount').innerText = diffDays;
+                    document.getElementById('baseTotal').innerText = total.toLocaleString() + ' TL';
+                    document.getElementById('finalTotal').innerText = total.toLocaleString() + ' TL';
+                    breakdown.classList.remove('hidden');
+                    breakdown.classList.add('flex');
+                } else {
+                    breakdown.classList.add('hidden');
+                    breakdown.classList.remove('flex');
+                }
+            }
+        }
+
+        // Lightbox Logic
+        const images = [
+            "https://lh3.googleusercontent.com/aida-public/AB6AXuBALvTXB1LSw-Mx1err_NghDSyaMPWbpYpofs9m3v6oEPCWpIdwnswjUn3DMGoy74fxBOsdTzuu4e3B0I0C-iEzJb2HMxy7LbNGeBAjHm_0r7mfxHANpGRUPsahyYWqO9G7b8OjT9NgRJ5eknql2okm3d1jcXrtbMX0XU1UA8lsK3hiaU6ea4Ax5y1rQP4JRHH63b6dqIrHGCv5QPaa8Nk5oflwgxppJUKwiNrWArOeYXkixCPxDzeA",
+            "https://lh3.googleusercontent.com/aida-public/AB6AXuBqZAxhrCseHxp42OuMi-mAoo1yLPjmUsnSdKErD9dfwPzWTprYHdB0L8-NAVQciH_bVM7lnOjjUjkknBWIrVGvu4XYvrZqbQY7V1ialh_fyOXK0auLZmc2i-4SjW_E45H72rt4m6XmpAjMPs5S-MBaJX72sNSeIDY_iHWdi19VIKzoLbqbSwJduMO_Ei1VoG39AQgm7E9Yyr3cOwTn2nSqkn7a5mrbSrFNFNrnaQADv8NTQDLgR8ki",
+            "https://lh3.googleusercontent.com/aida-public/AB6AXuA_t124-ZaYD_neXdTm3rsS35hWSmgtLuKHbbQAk48XH4mxkDVYqdAQWwu6B5GGmmSU0yRkno9x5HAZGSycWMhAQj3SpOyELdGa4CxG1WxgpPcfT6kyy_5b-wmW4NVDX7e_pPW4em1YB83hJ2IFbo6ALAnzJ7Fd7Wl14_zPjFHylc7s1dOQfKgsXwZqrg7Nori352K-1rcqDh07AafD4E1g8ySuHy1DS-k5EHe-hNeVybBFj3Tcv9fC"
+        ];
+        let currentImageIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const counter = document.getElementById('lightbox-counter');
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            // Small delay to allow display:block to apply before changing opacity for transition
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+                document.body.classList.add('lightbox-active');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.classList.remove('lightbox-active');
+            }, 300);
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+            if (currentImageIndex >= images.length) currentImageIndex = 0;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            lightboxImg.src = images[currentImageIndex];
+            counter.innerText = currentImageIndex + 1;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+
+        // Set min date for datepickers to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').setAttribute('min', today);
+        
+        document.getElementById('checkin').addEventListener('change', function() {
+            document.getElementById('checkout').setAttribute('min', this.value);
+        });
+    </script>
+</body></html>

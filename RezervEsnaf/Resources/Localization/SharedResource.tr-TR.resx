@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+
+  <data name="Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>Odalar</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>Hakkımızda</value>
+  </data>
+  <data name="Gallery" xml:space="preserve">
+    <value>Galeri</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="BookNow" xml:space="preserve">
+    <value>Rezervasyon Yap</value>
+  </data>
+  <data name="MyReservations" xml:space="preserve">
+    <value>Rezervasyonlarım</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Hesap Oluştur</value>
+  </data>
+  <data name="OpenMenu" xml:space="preserve">
+    <value>Menüyü aç</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Ana navigasyon</value>
+  </data>
+  <data name="MobileNavigation" xml:space="preserve">
+    <value>Mobil navigasyon</value>
+  </data>
+  <data name="Explore" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Alt navigasyon</value>
+  </data>
+  <data name="HotelDescription" xml:space="preserve">
+    <value>Bursa'da dinginliği, zanaati ve çağdaş misafirperverliği bir araya getiren butik otel.</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>© 2026 Aurelia Bursa. Tüm hakları saklıdır.</value>
+  </data>
+  <data name="MetaDescription" xml:space="preserve"><value>Aurelia Bursa — şehrin kalbinde seçkin bir butik otel deneyimi.</value></data>
+  <data name="AureliaHomePage" xml:space="preserve"><value>Aurelia ana sayfası</value></data>
+  <data name="HeroEyebrow" xml:space="preserve"><value>Bursa'da seçkin bir konaklama</value></data>
+  <data name="HeroTitle" xml:space="preserve"><value>Konforun zarafetle buluştuğu yer</value></data>
+  <data name="HeroDescription" xml:space="preserve"><value>Şehrin ritminden uzaklaşın. Tarihi Bursa'nın kalbinde, her ayrıntısı özenle tasarlanmış huzurlu bir konaklama sizi bekliyor.</value></data>
+  <data name="ExploreRooms" xml:space="preserve"><value>Odaları Keşfet</value></data>
+  <data name="ScrollDown" xml:space="preserve"><value>Aşağı kaydır</value></data>
+  <data name="RoomSearchForm" xml:space="preserve"><value>Oda arama formu</value></data>
+  <data name="CheckInDate" xml:space="preserve"><value>Giriş Tarihi</value></data>
+  <data name="CheckOutDate" xml:space="preserve"><value>Çıkış Tarihi</value></data>
+  <data name="Guests" xml:space="preserve"><value>Misafirler</value></data>
+  <data name="Guest" xml:space="preserve"><value>Misafir</value></data>
+  <data name="TwoAdultsOneRoom" xml:space="preserve"><value>2 Yetişkin · 1 Oda</value></data>
+  <data name="OneAdultOneRoom" xml:space="preserve"><value>1 Yetişkin · 1 Oda</value></data>
+  <data name="ThreeAdultsTwoRooms" xml:space="preserve"><value>3 Yetişkin · 2 Oda</value></data>
+  <data name="SearchRooms" xml:space="preserve"><value>Oda Ara</value></data>
+  <data name="SuiteLoungeAlt" xml:space="preserve"><value>Aurelia Hotel aydınlık süit salonu</value></data>
+  <data name="RoomDetailAlt" xml:space="preserve"><value>Güneş alan otel odası detayı</value></data>
+  <data name="OurStory" xml:space="preserve"><value>Hikâyemiz</value></data>
+  <data name="StoryTitle" xml:space="preserve"><value>Bursa'nın huzurlu yüzüne açılan zarif bir kapı.</value></data>
+  <data name="StoryDescription" xml:space="preserve"><value>Aurelia, zamansız ustalığın çağdaş konforla buluştuğu samimi bir kaçış noktası olarak tasarlandı. Kendinizi evinizde hissedeceğiniz odalar, yerel tatlardan ilham alan sofralar ve gün boyu süren dinginlik sizi bekliyor.</value></data>
+  <data name="CuratedRooms" xml:space="preserve"><value>Özenle tasarlanmış oda</value></data>
+  <data name="YearsOfExcellence" xml:space="preserve"><value>Yıllık deneyim</value></data>
+  <data name="GuestSatisfaction" xml:space="preserve"><value>Misafir memnuniyeti</value></data>
+  <data name="AureliaMoment" xml:space="preserve"><value>Aurelia anı</value></data>
+  <data name="ExperienceTitle" xml:space="preserve"><value>Bir konaklamadan fazlası, unutulmaz bir deneyim</value></data>
+  <data name="ExperienceDescription" xml:space="preserve"><value>İlk sabah kahvenizden gün batımında terastaki sessiz anlara kadar her şey yavaşlamanıza yardımcı olmak için tasarlandı.</value></data>
+  <data name="DiscoverAurelia" xml:space="preserve"><value>Aurelia'yı Keşfet</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Huzurdan kareler.</value></data>
+  <data name="GalleryDescription" xml:space="preserve"><value>Bursa'nın yumuşak ışığı ve her köşedeki zamansız malzemeler.</value></data>
+  <data name="GalleryImageOneAlt" xml:space="preserve"><value>Aurelia Hotel'in tarihi iç mekânı</value></data>
+  <data name="GalleryImageTwoAlt" xml:space="preserve"><value>Güneş alan dinlenme koltuğu</value></data>
+  <data name="GalleryImageThreeAlt" xml:space="preserve"><value>Aurelia'da yerel kahvaltı masası</value></data>
+  <data name="GalleryImageFourAlt" xml:space="preserve"><value>Şehir manzaralı köşe oda</value></data>
+  <data name="GuestNotes" xml:space="preserve"><value>Misafir notları</value></data>
+  <data name="GuestReviewOne" xml:space="preserve"><value>“Bursa'nın merkezinde böylesine huzurlu ve özenli bir yer bulmak harikaydı. Kahvaltı ve ekip özellikle unutulmazdı.”</value></data>
+  <data name="GuestReviewOneAuthor" xml:space="preserve"><value>Elif A. — İstanbul</value></data>
+  <data name="GuestReviewTwo" xml:space="preserve"><value>“Odamızdaki ışık, malzemelerin sıcaklığı ve sessiz teras aradığımız huzuru tam olarak sundu.”</value></data>
+  <data name="GuestReviewTwoAuthor" xml:space="preserve"><value>Mert K. — Ankara</value></data>
+  <data name="GuestReviewThree" xml:space="preserve"><value>“Varıştan ayrılışa kadar her ayrıntı zarif ve samimiydi. Aurelia'ya kesinlikle döneceğiz.”</value></data>
+  <data name="GuestReviewThreeAuthor" xml:space="preserve"><value>Selin T. — İzmir</value></data>
+  <data name="PreviousReview" xml:space="preserve"><value>Önceki yorum</value></data>
+  <data name="NextReview" xml:space="preserve"><value>Sonraki yorum</value></data>
+  <data name="ContactUs" xml:space="preserve"><value>Bize ulaşın</value></data>
+  <data name="ContactTitleLineOne" xml:space="preserve"><value>Şehrin kalbinde,</value></data>
+  <data name="ContactTitleLineTwo" xml:space="preserve"><value>size yakın.</value></data>
+  <data name="HotelAddress" xml:space="preserve"><value>Çekirge Mahallesi, Çamlık Caddesi No:18, Osmangazi / Bursa</value></data>
+  <data name="GetDirections" xml:space="preserve"><value>Yol Tarifi Al</value></data>
+  <data name="BursaCityView" xml:space="preserve"><value>Bursa şehir manzarası</value></data>
+  <data name="GalleryImage" xml:space="preserve"><value>Galeri görseli</value></data>
+  <data name="CloseImage" xml:space="preserve"><value>Görseli kapat</value></data>
+  <data name="MemberAccess" xml:space="preserve"><value>Üye girişi</value></data>
+  <data name="WelcomeBack" xml:space="preserve"><value>Tekrar hoş geldiniz</value></data>
+  <data name="LoginDescription" xml:space="preserve"><value>Aurelia deneyiminize devam etmek için güvenle giriş yapın.</value></data>
+  <data name="Email" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Password" xml:space="preserve"><value>Parola</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Beni hatırla</value></data>
+  <data name="NewToAurelia" xml:space="preserve"><value>Aurelia'da yeni misiniz?</value></data>
+  <data name="CreateAnAccount" xml:space="preserve"><value>Hesap oluşturun</value></data>
+  <data name="AureliaMembership" xml:space="preserve"><value>Aurelia Üyeliği</value></data>
+  <data name="RegistrationTitle" xml:space="preserve"><value>Konaklamanız burada başlıyor.</value></data>
+  <data name="RegistrationDescription" xml:space="preserve"><value>Hesabınızı güvenle oluşturun ve sorunsuz bir rezervasyon deneyimine hazırlanın.</value></data>
+  <data name="PasswordProtectionNotice" xml:space="preserve"><value>Parolanız ASP.NET Core Identity ile korunur ve hiçbir zaman düz metin olarak saklanmaz.</value></data>
+  <data name="WelcomeToAurelia" xml:space="preserve"><value>Aurelia'ya hoş geldiniz</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Ad</value></data>
+  <data name="LastName" xml:space="preserve"><value>Soyad</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>Telefon numarası</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Parola tekrarı</value></data>
+  <data name="PasswordRequirements" xml:space="preserve"><value>En az 8 karakter, bir büyük harf, bir küçük harf ve bir rakam kullanın.</value></data>
+  <data name="AlreadyHaveAccount" xml:space="preserve"><value>Zaten hesabınız var mı?</value></data>
+  <data name="RoomTypes" xml:space="preserve"><value>Oda Tipleri</value></data>
+  <data name="RoomTypesTitle" xml:space="preserve"><value>Konaklamanıza uygun oda tipini seçin.</value></data>
+  <data name="RoomTypesDescription" xml:space="preserve"><value>Her oda tipini inceleyin ve içindeki uygun odaları keşfedin.</value></data>
+  <data name="ViewRooms" xml:space="preserve"><value>Odaları Gör</value></data>
+  <data name="AvailableRooms" xml:space="preserve"><value>Uygun Odalar</value></data>
+  <data name="RoomTypeRoomsTitle" xml:space="preserve"><value>{0} Odaları</value></data>
+  <data name="FindAvailableRooms" xml:space="preserve"><value>Uygun odaları bulun</value></data>
+  <data name="AvailableRoomsDescription" xml:space="preserve"><value>Bu oda tipindeki uygun odaları inceleyin ve konaklamanıza en uygun olanı bulun.</value></data>
+  <data name="Search" xml:space="preserve"><value>Ara</value></data>
+  <data name="RoomSearchPlaceholder" xml:space="preserve"><value>Oda adı veya numarası...</value></data>
+  <data name="CheckIn" xml:space="preserve"><value>Giriş</value></data>
+  <data name="CheckOut" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Bed" xml:space="preserve"><value>yatak</value></data>
+  <data name="Beds" xml:space="preserve"><value>yatak</value></data>
+  <data name="Any" xml:space="preserve"><value>Tümü</value></data>
+  <data name="OneBed" xml:space="preserve"><value>1 yatak</value></data>
+  <data name="TwoBeds" xml:space="preserve"><value>2 yatak</value></data>
+  <data name="ThreePlusBeds" xml:space="preserve"><value>3+ yatak</value></data>
+  <data name="Sort" xml:space="preserve"><value>Sırala</value></data>
+  <data name="DefaultSort" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="BedsAscending" xml:space="preserve"><value>Yatak ↑</value></data>
+  <data name="BedsDescending" xml:space="preserve"><value>Yatak ↓</value></data>
+  <data name="NameAscending" xml:space="preserve"><value>Ad A–Z</value></data>
+  <data name="RoomsFound" xml:space="preserve"><value>{0} oda bulundu</value></data>
+  <data name="ResetFilters" xml:space="preserve"><value>Filtreleri sıfırla</value></data>
+  <data name="CorrectDatesAndSearchAgain" xml:space="preserve"><value>Lütfen tarihleri düzeltip yeniden arayın.</value></data>
+  <data name="NoAvailableRoomsForDates" xml:space="preserve"><value>Seçilen tarihler için uygun oda bulunmuyor.</value></data>
+  <data name="ViewRoomDetailsLabel" xml:space="preserve"><value>{0}, {1} numaralı oda ayrıntılarını görüntüle</value></data>
+  <data name="NoImageAvailable" xml:space="preserve"><value>Görsel bulunmuyor</value></data>
+  <data name="Room" xml:space="preserve"><value>Oda</value></data>
+  <data name="PerNight" xml:space="preserve"><value>gecelik</value></data>
+  <data name="NoRoomsMatchSearch" xml:space="preserve"><value>Aramanızla eşleşen oda yok. Filtreleri değiştirmeyi deneyin.</value></data>
+  <data name="BackToRoomTypes" xml:space="preserve"><value>Oda tiplerine dön</value></data>
+  <data name="RoomLower" xml:space="preserve"><value>oda</value></data>
+  <data name="RoomsLower" xml:space="preserve"><value>oda</value></data>
+  <data name="FoundLower" xml:space="preserve"><value>bulundu</value></data>
+  <data name="BackToRooms" xml:space="preserve"><value>Odalara Dön</value></data>
+  <data name="Night" xml:space="preserve"><value>gece</value></data>
+  <data name="Nights" xml:space="preserve"><value>gece</value></data>
+  <data name="ReserveThisRoom" xml:space="preserve"><value>Bu Odayı Rezerve Et</value></data>
+  <data name="AboutThisRoom" xml:space="preserve"><value>Bu Oda Hakkında</value></data>
+  <data name="RoomNumber" xml:space="preserve"><value>Oda Numarası</value></data>
+  <data name="RoomType" xml:space="preserve"><value>Oda Tipi</value></data>
+  <data name="RoomGallery" xml:space="preserve"><value>Oda Galerisi</value></data>
+  <data name="PhotosCount" xml:space="preserve"><value>{0} fotoğraf</value></data>
+  <data name="NoRoomPhotos" xml:space="preserve"><value>Henüz oda fotoğrafı bulunmuyor.</value></data>
+  <data name="OpenRoomPhotoLabel" xml:space="preserve"><value>{1} için {0}. fotoğrafı aç</value></data>
+  <data name="RoomPhotoAlt" xml:space="preserve"><value>{0} {1}. fotoğraf</value></data>
+  <data name="RoomHighlights" xml:space="preserve"><value>Oda Özellikleri</value></data>
+  <data name="TaxesAndFees" xml:space="preserve"><value>Vergiler ve Ücretler</value></data>
+  <data name="Included" xml:space="preserve"><value>Dahil</value></data>
+  <data name="Total" xml:space="preserve"><value>Toplam</value></data>
+  <data name="SignInToReserve" xml:space="preserve"><value>Rezervasyon İçin Giriş Yap</value></data>
+  <data name="RoomPhotoGallery" xml:space="preserve"><value>Oda fotoğraf galerisi</value></data>
+  <data name="CloseGallery" xml:space="preserve"><value>Galeriyi kapat</value></data>
+  <data name="PreviousPhoto" xml:space="preserve"><value>Önceki fotoğraf</value></data>
+  <data name="NextPhoto" xml:space="preserve"><value>Sonraki fotoğraf</value></data>
+  <data name="YourStays" xml:space="preserve"><value>Konaklamalarınız</value></data>
+  <data name="ReservationsDescription" xml:space="preserve"><value>Yaklaşan ve geçmiş konaklamalarınızı, oda ayrıntılarını ve rezervasyon toplamlarını inceleyin.</value></data>
+  <data name="FindARoom" xml:space="preserve"><value>Oda Bul</value></data>
+  <data name="NoReservationsYet" xml:space="preserve"><value>Henüz rezervasyon yok</value></data>
+  <data name="NoReservationsDescription" xml:space="preserve"><value>İlk rezervasyonunuzu tamamladıktan sonra rezervasyonlarınız burada görünecek.</value></data>
+  <data name="ExploreAvailableRooms" xml:space="preserve"><value>Uygun Odaları Keşfet</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Onaylandı</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>İptal Edildi</value></data>
+  <data name="Pending" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="Reservation" xml:space="preserve"><value>Rezervasyon</value></data>
+  <data name="Duration" xml:space="preserve"><value>Süre</value></data>
+  <data name="LoginLockedOut" xml:space="preserve"><value>Çok fazla başarısız deneme yapıldı. Lütfen 15 dakika sonra tekrar deneyin.</value></data>
+  <data name="InvalidLogin" xml:space="preserve"><value>E-posta veya parola hatalı.</value></data>
+  <data name="CheckInCannotBePast" xml:space="preserve"><value>Giriş tarihi bugünden önce olamaz.</value></data>
+  <data name="CheckOutMustBeLater" xml:space="preserve"><value>Çıkış tarihi giriş tarihinden sonra olmalıdır.</value></data>
+  <data name="CheckReservationDetails" xml:space="preserve"><value>Lütfen rezervasyon tarihlerini ve misafir sayısını kontrol edin.</value></data>
+  <data name="RoomNoLongerAvailable" xml:space="preserve"><value>Bu oda seçilen tarihler için artık uygun değil. Lütfen farklı tarihler seçin.</value></data>
+  <data name="ReservationCreated" xml:space="preserve"><value>{0} kodlu rezervasyon başarıyla oluşturuldu.</value></data>
+  <data name="SwitchToEnglish" xml:space="preserve"><value>Dili İngilizce olarak değiştir</value></data>
+  <data name="SwitchToTurkish" xml:space="preserve"><value>Dili Türkçe olarak değiştir</value></data>
+  <data name="Error" xml:space="preserve"><value>Hata</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Hata.</value></data>
+  <data name="ErrorDescription" xml:space="preserve"><value>İsteğiniz işlenirken bir hata oluştu.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>İstek Kimliği</value></data>
+  <data name="DevelopmentMode" xml:space="preserve"><value>Geliştirme Modu</value></data>
+  <data name="DevelopmentModeDescription" xml:space="preserve"><value>Geliştirme ortamı kullanıldığında hata hakkında daha ayrıntılı bilgi gösterilir.</value></data>
+  <data name="DevelopmentModeWarning" xml:space="preserve"><value>Geliştirme ortamı yayınlanan uygulamalarda etkinleştirilmemelidir.</value></data>
+  <data name="DevelopmentModeInstructions" xml:space="preserve"><value>Hassas hata bilgileri açığa çıkabilir. Geliştirme modunu yalnızca yerel hata ayıklama için etkinleştirin ve uygulamayı yeniden başlatın.</value></data>
+  <data name="DuplicateEmail" xml:space="preserve"><value>Bu e-posta adresi zaten kullanılıyor.</value></data>
+  <data name="DuplicateUserName" xml:space="preserve"><value>Bu e-posta adresi zaten kullanılıyor.</value></data>
+  <data name="InvalidEmail" xml:space="preserve"><value>E-posta adresi geçersiz.</value></data>
+  <data name="InvalidUserName" xml:space="preserve"><value>E-posta adresi geçersiz.</value></data>
+  <data name="PasswordTooShort" xml:space="preserve"><value>Parola en az 8 karakter olmalıdır.</value></data>
+  <data name="PasswordRequiresDigit" xml:space="preserve"><value>Parola bir rakam içermelidir.</value></data>
+  <data name="PasswordRequiresLower" xml:space="preserve"><value>Parola bir küçük harf içermelidir.</value></data>
+  <data name="PasswordRequiresUpper" xml:space="preserve"><value>Parola bir büyük harf içermelidir.</value></data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Parola bir özel karakter içermelidir.</value></data>
+  <data name="Remember me" xml:space="preserve"><value>Beni hatırla</value></data>
+  <data name="First name" xml:space="preserve"><value>Ad</value></data>
+  <data name="Last name" xml:space="preserve"><value>Soyad</value></data>
+  <data name="Phone number" xml:space="preserve"><value>Telefon numarası</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>Parola tekrarı</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>{0} alanı zorunludur.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>{0} alanına geçerli bir e-posta adresi girilmelidir.</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>{0} alanına geçerli bir telefon numarası girilmelidir.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>{0} alanı en fazla {1} karakter olmalıdır.</value></data>
+  <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>{0} alanı {2} ile {1} karakter arasında olmalıdır.</value></data>
+  <data name="Passwords do not match." xml:space="preserve"><value>Parolalar eşleşmiyor.</value></data>
+</root>

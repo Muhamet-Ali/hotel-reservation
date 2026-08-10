@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr" class="scroll-smooth bg-[#141311]">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aurelia Bursa — şehrin kalbinde seçkin bir butik otel deneyimi.">
+  <title>Aurelia Bursa | Butik Otel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config={theme:{extend:{colors:{ink:'#141311',ivory:'#f4efe5',sand:'#d9c8aa',gold:'#b9965d',muted:'#b9ad9b'},fontFamily:{display:['Cormorant Garamond','Georgia','serif'],sans:['Inter','Arial','sans-serif']}}}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :focus-visible{outline:2px solid #b9965d;outline-offset:4px}.hero-media{animation:cinema 22s ease-in-out infinite alternate}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.is-visible{opacity:1;transform:none}.gallery-item img{transition:transform .7s ease}.gallery-item:hover img{transform:scale(1.035)}.header-scrolled{background:rgba(20,19,17,.88);backdrop-filter:blur(14px);border-color:rgba(217,200,170,.15)}@keyframes cinema{to{transform:scale(1.08)}}@keyframes scroll{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}.scroll-dot{animation:scroll 1.7s infinite}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body class="bg-ink font-sans text-ivory antialiased">
+  <!-- Visual structure: cinematic hero + booking bar; ivory editorial story; dark room series; facilities and experience; masonry gallery; guest notes; contact and footer. -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition duration-300">
+    <div class="mx-auto flex h-20 max-w-[1780px] items-center justify-between px-6 lg:px-16">
+      <a href="#ana-sayfa" class="font-display text-3xl tracking-[.18em]" aria-label="Aurelia ana sayfa">AURELIA</a>
+      <nav class="hidden items-center gap-10 text-sm font-medium lg:flex" aria-label="Ana navigasyon">
+        <a class="hover:text-sand" href="#ana-sayfa">Ana Sayfa</a><a class="hover:text-sand" href="#odalar">Odalar</a><a class="hover:text-sand" href="#hakkimizda">Hakkımızda</a><a class="hover:text-sand" href="#galeri">Galeri</a><a class="hover:text-sand" href="#iletisim">İletişim</a>
+      </nav>
+      <a href="#rezervasyon" class="hidden bg-gold px-7 py-4 text-sm font-semibold text-ink hover:bg-sand lg:block">Rezervasyon Yap</a>
+      <button id="menu-button" class="flex h-11 w-11 items-center justify-center lg:hidden" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Menüyü aç</span><span class="text-2xl">☰</span></button>
+    </div>
+    <nav id="mobile-menu" class="hidden border-t border-sand/20 bg-ink px-6 py-7 lg:hidden" aria-label="Mobil navigasyon"><div class="flex flex-col gap-5"><a href="#ana-sayfa">Ana Sayfa</a><a href="#odalar">Odalar</a><a href="#hakkimizda">Hakkımızda</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a><a href="#rezervasyon" class="mt-2 bg-gold px-5 py-3 text-center text-ink">Rezervasyon Yap</a></div></nav>
+  </header>
+
+  <main>
+    <section id="ana-sayfa" class="relative flex min-h-screen items-center overflow-hidden">
+      <div id="hero-media" class="hero-media absolute inset-0 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=2200&q=90')"></div>
+      <div class="absolute inset-0 bg-ink/55"></div>
+      <div class="relative mx-auto w-full max-w-[1020px] px-6 pt-24">
+        <p class="mb-7 text-xs font-semibold uppercase tracking-[.25em] text-sand">Bursa’da ayrıcalıklı bir konaklama</p>
+        <h1 class="max-w-4xl text-balance font-display text-6xl leading-[.9] md:text-8xl lg:text-[112px]">Konforun ve zarafetin buluştuğu yer</h1>
+        <p class="mt-8 max-w-2xl text-base leading-7 text-ivory/85 md:text-lg">Şehrin ritminden zarifçe uzaklaşın. Tarihi Bursa’nın kalbinde, her ayrıntısı özenle düşünülmüş sakin bir konaklama deneyimi sizi bekliyor.</p>
+        <div class="mt-8 flex flex-wrap gap-4"><a href="#odalar" class="bg-ivory px-7 py-4 font-semibold text-ink hover:bg-sand">Odaları Keşfet</a><a href="#rezervasyon" class="border border-ivory/60 px-7 py-4 font-semibold hover:bg-ivory hover:text-ink">Rezervasyon Yap</a></div>
+      </div>
+      <a href="#rezervasyon" class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[.2em]" aria-label="Aşağı kaydır"><span>Aşağı kaydır</span><span class="h-8 w-px overflow-hidden bg-ivory/30"><span class="scroll-dot block h-3 w-px bg-ivory"></span></span></a>
+    </section>
+
+    <section id="rezervasyon" class="relative z-10 mx-auto -mt-1 max-w-[1375px] bg-ivory px-6 py-7 text-ink md:-mt-10 md:px-9">
+      <form class="grid gap-6 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end" aria-label="Oda arama formu">
+        <label class="flex flex-col gap-2"><span class="text-xs font-semibold uppercase tracking-[.2em] text-gold">Giriş Tarihi</span><input class="border-b border-ink/25 bg-transparent py-2 text-lg" type="date" value="2026-09-12"></label>
+        <label class="flex flex-col gap-2"><span class="text-xs font-semibold uppercase tracking-[.2em] text-gold">Çıkış Tarihi</span><input class="border-b border-ink/25 bg-transparent py-2 text-lg" type="date" value="2026-09-15"></label>
+        <label class="flex flex-col gap-2"><span class="text-xs font-semibold uppercase tracking-[.2em] text-gold">Misafir Sayısı</span><select class="border-b border-ink/25 bg-transparent py-2 text-lg"><option>2 Yetişkin · 1 Oda</option><option>1 Yetişkin · 1 Oda</option><option>3 Yetişkin · 2 Oda</option></select></label>
+        <button type="submit" class="bg-ink px-8 py-4 font-semibold text-ivory">Oda Ara</button>
+      </form>
+    </section>
+
+    <section id="hakkimizda" class="bg-ivory py-24 text-ink md:py-40">
+      <div class="reveal mx-auto grid max-w-[1320px] gap-16 px-6 lg:grid-cols-2 lg:items-center">
+        <div class="relative pb-16"><img class="h-[620px] w-[90%] object-cover" loading="lazy" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85" alt="Aurelia otelin aydınlık süit salonu"><img class="absolute bottom-0 right-0 h-56 w-64 border-[10px] border-ivory object-cover" loading="lazy" src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=700&q=85" alt="Gün ışığında otel odası detayı"></div>
+        <div><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Bizim hikâyemiz</p><h2 class="mt-7 text-balance font-display text-6xl leading-[.95] md:text-7xl">Bursa’nın sakin yüzüne açılan zarif bir kapı.</h2><p class="mt-7 max-w-xl leading-7">Aurelia, geçmişin ince işçiliğini çağdaş konforla buluşturan küçük bir sığınak olarak tasarlandı. Günün her saatinde size ait hisseden odalar, yerel tatlarla hazırlanan sofralar ve kusursuz bir dinginlik...</p><div class="mt-8 grid grid-cols-3 border-t border-ink/20 pt-6"><p><strong class="block font-display text-4xl font-normal">24</strong><span class="text-sm">Özenli oda</span></p><p><strong class="block font-display text-4xl font-normal">12</strong><span class="text-sm">Yıllık incelik</span></p><p><strong class="block font-display text-4xl font-normal">%96</strong><span class="text-sm">Memnuniyet</span></p></div></div>
+      </div>
+    </section>
+
+    <section id="odalar" class="py-24 md:py-36">
+      <div class="mx-auto max-w-[1340px] px-6"><div class="reveal grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-end"><div><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Konaklama</p><h2 class="mt-6 max-w-4xl text-balance font-display text-6xl leading-[.95] md:text-7xl">Günün sonunda kendinizi evinizde hissedeceğiniz odalar.</h2></div><p class="max-w-xs leading-7 text-sand">Her oda, doğanın ve zanaatin sessiz uyumundan ilham alır.</p></div>
+        <!-- ASP.NET MVC: room cards can be generated from the room model here. -->
+        <div class="mt-20 flex flex-col gap-14">
+          <article class="reveal grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"><div class="gallery-item overflow-hidden"><img class="h-[460px] w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1300&q=90" alt="Avlu Süiti geniş yatak ve oturma alanı"></div><div><h3 class="font-display text-5xl">Avlu Süiti</h3><p class="mt-4 leading-7 text-muted">Taş avluya açılan, gün ışığıyla yumuşayan geniş yaşam alanı.</p><p class="mt-5 text-xs font-semibold uppercase tracking-wider text-gold">King yatak · 2 misafir · 42 m²</p><p class="mt-5 font-semibold">Gecelik 8.900 TL’den başlayan fiyatlarla</p><a class="mt-4 inline-block font-semibold text-gold" href="#iletisim">Odayı İncele →</a></div></article>
+          <article class="reveal grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"><div class="gallery-item overflow-hidden"><img class="h-[420px] w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1300&q=90" alt="Köşe Odası gün ışığında koltuk detayı"></div><div><h3 class="font-display text-5xl">Köşe Odası</h3><p class="mt-4 leading-7 text-muted">Şehrin yeşiline bakan pencereler, yumuşak dokular ve zamansız bir rahatlık.</p><p class="mt-5 text-xs font-semibold uppercase tracking-wider text-gold">Queen yatak · 2 misafir · 31 m²</p><p class="mt-5 font-semibold">Gecelik 6.700 TL’den başlayan fiyatlarla</p><a class="mt-4 inline-block font-semibold text-gold" href="#iletisim">Odayı İncele →</a></div></article>
+          <article class="reveal grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"><div class="gallery-item overflow-hidden"><img class="h-[420px] w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1300&q=90" alt="Çatı Terası manzaralı otel odası"></div><div><h3 class="font-display text-5xl">Çatı Terası</h3><p class="mt-4 leading-7 text-muted">Bursa ufkuna karşı, günün ilk ışığını ve akşamın sessizliğini izleyin.</p><p class="mt-5 text-xs font-semibold uppercase tracking-wider text-gold">King yatak · 2 misafir · 48 m²</p><p class="mt-5 font-semibold">Gecelik 10.500 TL’den başlayan fiyatlarla</p><a class="mt-4 inline-block font-semibold text-gold" href="#iletisim">Odayı İncele →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1400px] bg-sand px-8 py-16 text-ink md:px-14">
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_2fr]"><h2 class="font-display text-5xl leading-none">Her ayrıntı,<br>konforunuz için.</h2><ul class="grid gap-7 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3"><li>01 — Yüksek Hızlı Wi-Fi</li><li>02 — Yerel Kahvaltı</li><li>03 — Vale Otopark</li><li>04 — 7/24 Resepsiyon</li><li>05 — Havaalanı Transferi</li></ul></div>
+    </section>
+
+    <section class="relative my-24 flex min-h-[650px] items-center justify-center bg-fixed bg-cover bg-center text-center" style="background-image:linear-gradient(rgba(20,19,17,.66),rgba(20,19,17,.78)),url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2200&q=90')"><div class="reveal max-w-4xl px-6"><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Aurelia anı</p><h2 class="mt-8 text-balance font-display text-6xl leading-[.95] md:text-8xl">Sadece bir konaklama değil, unutulmaz bir deneyim</h2><p class="mx-auto mt-8 max-w-xl leading-7">Sabahın ilk kahvesinden, gün batımında terasa uzanan küçük anlara kadar; her şey yavaşlamanız için tasarlandı.</p><a href="#hakkimizda" class="mt-8 inline-block border border-gold px-7 py-4 font-semibold">Aurelia’yı Keşfet</a></div></section>
+
+    <section id="galeri" class="bg-ivory py-24 text-ink md:py-36"><div class="mx-auto max-w-[1320px] px-6"><div class="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 class="font-display text-7xl">Dinginliğin kareleri.</h2><p class="max-w-xs leading-7">Her köşede, Bursa’nın yumuşak ışığı ve zamansız malzemeler.</p></div><div class="grid gap-5 md:grid-cols-3"><button class="gallery-item row-span-2 overflow-hidden" data-lightbox><img class="h-full min-h-[650px] w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=85" alt="Tarihi dokulu Aurelia otel salonu"></button><button class="gallery-item overflow-hidden" data-lightbox><img class="h-80 w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=85" alt="Güneş alan dinlenme koltuğu"></button><button class="gallery-item overflow-hidden" data-lightbox><img class="h-80 w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1533777324565-a040eb52facd?auto=format&fit=crop&w=900&q=85" alt="Aurelia yerel kahvaltı sofrası"></button><button class="gallery-item overflow-hidden md:col-span-2" data-lightbox><img class="h-[440px] w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1400&q=85" alt="Şehir manzaralı köşe oda"></button></div></div></section>
+
+    <section class="py-24 md:py-36"><div class="mx-auto max-w-5xl px-6 text-center"><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Misafir notları</p><div id="testimonial-slider" class="mt-10" aria-live="polite"><blockquote class="testimonial"><p class="font-display text-4xl leading-tight md:text-6xl">“Bursa’nın merkezinde bu kadar sakin ve özenli bir yer bulmak harikaydı. Kahvaltı ve ekip özellikle unutulmazdı.”</p><footer class="mt-8 text-sm text-sand">Elif A. — İstanbul</footer></blockquote><blockquote class="testimonial hidden"><p class="font-display text-4xl leading-tight md:text-6xl">“Odamızın ışığı, malzemelerin sıcaklığı ve terasın sessizliği tam aradığımız dinginliği sundu.”</p><footer class="mt-8 text-sm text-sand">Mert K. — Ankara</footer></blockquote><blockquote class="testimonial hidden"><p class="font-display text-4xl leading-tight md:text-6xl">“Karşılamadan ayrılışa kadar her ayrıntı zarif ve samimiydi. Aurelia’ya yeniden geleceğiz.”</p><footer class="mt-8 text-sm text-sand">Selin T. — İzmir</footer></blockquote></div><div class="mt-10 flex justify-center gap-3"><button id="prev-review" class="border border-sand/40 px-5 py-3" aria-label="Önceki yorum">←</button><button id="next-review" class="border border-sand/40 px-5 py-3" aria-label="Sonraki yorum">→</button></div></div></section>
+
+    <section id="iletisim" class="grid bg-ivory text-ink lg:grid-cols-2"><div class="px-8 py-24 md:px-20"><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Bize ulaşın</p><h2 class="mt-7 font-display text-6xl leading-none">Şehrin kalbinde,<br>size yakın.</h2><address class="mt-8 not-italic leading-8">Çekirge Mah. Çamlık Cad. No:18, Osmangazi / Bursa<br><a href="tel:+902242202424">+90 224 220 24 24</a><br><a href="mailto:hello@aureliabursa.com">hello@aureliabursa.com</a></address><a href="https://maps.google.com" class="mt-12 inline-block bg-gold px-7 py-4 font-semibold" target="_blank" rel="noopener">Yol Tarifi Al</a></div><div class="min-h-[500px] bg-cover bg-center" role="img" aria-label="Bursa şehir manzarası" style="background-image:url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=85')"></div></section>
+  </main>
+
+  <footer class="px-6 py-16"><div class="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-3"><div><p class="font-display text-4xl tracking-[.16em]">AURELIA</p><p class="mt-4 max-w-sm leading-7 text-muted">Bursa’da dinginliği, zanaati ve çağdaş misafirperverliği bir araya getiren butik otel.</p></div><div><p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">Keşfet</p><nav class="mt-4 flex flex-col gap-3"><a href="#odalar">Odalar</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav></div><div><p>Instagram · Facebook</p><p class="mt-8 text-sm text-muted">© 2026 Aurelia Bursa. Tüm hakları saklıdır.</p></div></div></footer>
+
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/95 p-5" role="dialog" aria-modal="true" aria-label="Galeri görseli"><button id="lightbox-close" class="absolute right-6 top-6 px-4 py-2 text-3xl" aria-label="Görseli kapat">×</button><img id="lightbox-image" class="max-h-[88vh] max-w-[92vw] object-contain" src="" alt=""></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.querySelector('#site-header');
+      const menuButton = document.querySelector('#menu-button');
+      const mobileMenu = document.querySelector('#mobile-menu');
+
+      function updateHeader() {
+        header.classList.toggle('header-scrolled', window.scrollY > 24);
+      }
+
+      function toggleMenu(forceClosed = false) {
+        const willOpen = forceClosed ? false : mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !willOpen);
+        menuButton.setAttribute('aria-expanded', String(willOpen));
+        menuButton.querySelector('span:last-child').textContent = willOpen ? '×' : '☰';
+      }
+
+      menuButton.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+          if (!mobileMenu.classList.contains('hidden')) toggleMenu(true);
+        });
+      });
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+      }
+
+      if (!reducedMotion) {
+        const media = document.querySelector('#hero-media');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY < window.innerHeight) media.style.backgroundPositionY = `${window.scrollY * 0.18}px`;
+        }, { passive: true });
+      }
+
+      const dialog = document.querySelector('#lightbox');
+      const lightboxImage = document.querySelector('#lightbox-image');
+      const closeButton = document.querySelector('#lightbox-close');
+      let lightboxTrigger = null;
+      const closeLightbox = () => {
+        dialog.classList.add('hidden');
+        dialog.classList.remove('flex');
+        document.body.style.overflow = '';
+        lightboxTrigger?.focus();
+      };
+      document.querySelectorAll('[data-lightbox]').forEach((button) => {
+        button.addEventListener('click', () => {
+          lightboxTrigger = button;
+          const source = button.querySelector('img');
+          lightboxImage.src = source.src;
+          lightboxImage.alt = source.alt;
+          dialog.classList.remove('hidden');
+          dialog.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          closeButton.focus();
+        });
+      });
+      closeButton.addEventListener('click', closeLightbox);
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) closeLightbox(); });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !dialog.classList.contains('hidden')) closeLightbox();
+      });
+
+      const slider = document.querySelector('#testimonial-slider');
+      const slides = [...slider.querySelectorAll('.testimonial')];
+      let currentSlide = 0;
+      let sliderTimer;
+      const showSlide = (index) => {
+        slides[currentSlide].classList.add('hidden');
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.remove('hidden');
+      };
+      const startSlider = () => {
+        if (!reducedMotion) sliderTimer = window.setInterval(() => showSlide(currentSlide + 1), 6000);
+      };
+      const pauseSlider = () => window.clearInterval(sliderTimer);
+      document.querySelector('#prev-review').addEventListener('click', () => showSlide(currentSlide - 1));
+      document.querySelector('#next-review').addEventListener('click', () => showSlide(currentSlide + 1));
+      slider.parentElement.addEventListener('mouseenter', pauseSlider);
+      slider.parentElement.addEventListener('mouseleave', startSlider);
+      slider.parentElement.addEventListener('focusin', pauseSlider);
+      slider.parentElement.addEventListener('focusout', startSlider);
+      startSlider();
+
+      document.querySelector('#rezervasyon form').addEventListener('submit', (event) => event.preventDefault());
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+    })();
+  </script>
+</body>
+</html>

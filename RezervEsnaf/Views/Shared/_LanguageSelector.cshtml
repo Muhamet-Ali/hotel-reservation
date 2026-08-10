@@ -1,0 +1,56 @@
+@using System.Globalization
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+
+    var returnUrl =
+        Context.Request.PathBase.Value
+        + Context.Request.Path.Value
+        + Context.Request.QueryString.Value;
+}
+
+<div class="inline-flex items-center border border-sand/30 text-xs font-bold">
+    <form asp-controller="Culture"
+          asp-action="SetLanguage"
+          method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="culture"
+               value="en-US" />
+
+        <input type="hidden"
+               name="returnUrl"
+               value="@returnUrl" />
+
+        <button type="submit"
+                class="px-3 py-2 @(currentCulture == "en-US"
+                    ? "bg-gold text-ink"
+                    : "text-ivory hover:bg-ivory/10")"
+                aria-label="@Localizer["SwitchToEnglish"]">
+            EN
+        </button>
+    </form>
+
+    <form asp-controller="Culture"
+          asp-action="SetLanguage"
+          method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="culture"
+               value="tr-TR" />
+
+        <input type="hidden"
+               name="returnUrl"
+               value="@returnUrl" />
+
+        <button type="submit"
+                class="px-3 py-2 @(currentCulture == "tr-TR"
+                    ? "bg-gold text-ink"
+                    : "text-ivory hover:bg-ivory/10")"
+                aria-label="@Localizer["SwitchToTurkish"]">
+            TR
+        </button>
+    </form>
+</div>

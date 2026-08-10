@@ -1,0 +1,262 @@
+@using System.Text.Json
+@using System.Globalization
+@model RezervEsnaf.Application.DTOs.Rooms.RoomDetailDto
+
+@{
+    ViewData["Title"] = Model.Name;
+    var imageUrls = Model.Images
+        .Select(image => Url.Content($"~/Images/{image.ImageName}"))
+        .ToList();
+    var heroImage = imageUrls.FirstOrDefault();
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+    var selectedCheckInDate = ViewData["CheckInDate"] as string ?? today;
+    var selectedCheckOutDate = ViewData["CheckOutDate"] as string
+        ?? DateTime.Today.AddDays(2).ToString("yyyy-MM-dd");
+}
+
+<style>
+    .lightbox-active { overflow: hidden; }
+    .gallery-image { cursor: pointer; transition: transform .7s cubic-bezier(.25,1,.5,1); }
+    .gallery-image:hover { transform: scale(1.03); }
+    .hairline-bottom { border-bottom: 1px solid rgba(210,180,140,.4); }
+    .hairline-top { border-top: 1px solid rgba(210,180,140,.4); }
+</style>
+
+<div class="bg-surface font-body text-on-surface antialiased selection:bg-secondary-fixed-dim selection:text-primary">
+    <section class="relative flex h-[80vh] w-full flex-col md:h-screen">
+        <div class="absolute inset-0 z-0 bg-primary">
+            @if (heroImage is not null)
+            {
+                <div class="absolute inset-0 bg-cover bg-center opacity-70" role="img" aria-label="@Model.Name" style="background-image:url('@heroImage')"></div>
+            }
+            else
+            {
+                <div class="absolute inset-0 bg-gradient-to-br from-[#26221d] to-black"></div>
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 p-margin-mobile md:p-margin-desktop">
+            <a asp-controller="Rooms" asp-action="ByType" asp-route-roomTypeId="@Model.RoomTypeId" class="inline-flex items-center text-xs font-semibold uppercase tracking-[.15em] text-on-primary transition-opacity hover:opacity-70">
+                <span class="material-symbols-outlined mr-2 text-[16px]">arrow_back</span>
+                @Localizer["BackToRooms"]
+            </a>
+        </div>
+
+        <div class="relative z-10 mx-auto mt-auto w-full max-w-container-max p-margin-mobile md:p-margin-desktop md:pb-[120px]">
+            <div class="max-w-3xl">
+                <p class="mb-4 text-xs font-semibold uppercase tracking-[.2em] text-secondary-fixed-dim">@Model.RoomTypeName · @Localizer["Room"] @Model.RoomNumber</p>
+                <h1 class="mb-6 font-detail text-5xl leading-tight text-on-primary md:text-[80px] md:leading-[96px]">@Model.Name</h1>
+                <div class="mb-8 flex flex-wrap items-center gap-6 text-base text-on-primary/80">
+                    <div class="flex items-center">
+                        <span class="material-symbols-outlined mr-2">bed</span>
+                        @Model.BedCount @(Model.BedCount == 1 ? Localizer["Bed"] : Localizer["Beds"])
+                    </div>
+                    <div class="h-1 w-1 bg-secondary-fixed-dim"></div>
+                    <div class="flex items-center font-detail text-xl italic">@Model.NewPrice.ToString("N2") TL / @Localizer["Night"]</div>
+                </div>
+                <a href="#reservation-panel" class="inline-block border border-on-primary/20 bg-primary-container px-8 py-4 text-xs font-semibold uppercase tracking-[.15em] text-on-primary transition-colors hover:border-secondary-fixed-dim hover:bg-inverse-surface">@Localizer["ReserveThisRoom"]</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-container-max px-margin-mobile py-section-gap md:px-margin-desktop">
+        <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+            <div class="lg:col-span-8">
+                <div class="mb-section-gap">
+                    <h2 class="mb-6 font-detail text-3xl">@Localizer["AboutThisRoom"]</h2>
+                    <p class="mb-8 max-w-3xl text-lg leading-8 text-on-surface-variant">@Model.Description</p>
+                    <div class="hairline-top grid grid-cols-1 gap-y-4 pt-6 md:grid-cols-2">
+                        <div class="hairline-bottom flex justify-between pb-4">
+                            <span class="text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["RoomNumber"]</span>
+                            <span>@Model.RoomNumber</span>
+                        </div>
+                        <div class="hairline-bottom flex justify-between pb-4 md:ml-4">
+                            <span class="text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["RoomType"]</span>
+                            <span>@Model.RoomTypeName</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-section-gap">
+                    <div class="mb-7 flex items-end justify-between gap-4">
+                        <h2 class="font-detail text-3xl">@Localizer["RoomGallery"]</h2>
+                        <span class="text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["PhotosCount", Model.Images.Count]</span>
+                    </div>
+
+                    @if (Model.Images.Count == 0)
+                    {
+                        <div class="flex h-80 items-center justify-center bg-surface-container-high text-on-surface-variant">@Localizer["NoRoomPhotos"]</div>
+                    }
+                    else
+                    {
+                        <div class="grid grid-cols-1 gap-1 md:grid-cols-2">
+                            @for (var index = 0; index < Model.Images.Count; index++)
+                            {
+                                var image = Model.Images[index];
+                                var imageUrl = imageUrls[index];
+                                var imageClasses = index == 0
+                                    ? "h-[420px] md:col-span-2 md:h-[600px]"
+                                    : "h-[320px]";
+                                <button type="button" class="relative overflow-hidden bg-surface-container-high @imageClasses" onclick="openLightbox(@index)" aria-label="@Localizer["OpenRoomPhotoLabel", index + 1, Model.Name]">
+                                    <img alt="@Localizer["RoomPhotoAlt", Model.Name, index + 1]" class="gallery-image h-full w-full object-cover" src="@imageUrl" loading="@(index == 0 ? "eager" : "lazy")" />
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div>
+                    <h2 class="mb-8 font-detail text-3xl">@Localizer["RoomHighlights"]</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div class="flex items-center space-x-3 text-on-surface-variant">
+                            <span class="material-symbols-outlined">bed</span>
+                            <span>@Model.BedCount @(Model.BedCount == 1 ? Localizer["Bed"] : Localizer["Beds"])</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-on-surface-variant">
+                            <span class="material-symbols-outlined">hotel_class</span>
+                            <span>@Model.RoomTypeName</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="relative mt-section-gap lg:col-span-4 lg:mt-0" id="reservation-panel">
+                <div class="sticky top-[32px] border border-outline-variant/30 bg-surface-container-lowest p-8">
+                    @if (TempData["ReservationError"] is string reservationError)
+                    {
+                        <div class="mb-6 border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">@reservationError</div>
+                    }
+
+                    <form asp-controller="Reservations" asp-action="Create" method="post" class="flex flex-col space-y-6" id="reservationForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="RoomId" value="@Model.Id" />
+                        <div class="hairline-bottom flex items-baseline justify-between pb-4">
+                            <div>
+                                @if (Model.OldPrice.HasValue)
+                                {
+                                    <span class="mr-2 text-sm text-on-surface-variant line-through">@Model.OldPrice.Value.ToString("N2") TL</span>
+                                }
+                                <span class="font-detail text-3xl text-primary">@Model.NewPrice.ToString("N2") TL</span>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">/ @Localizer["Night"]</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex flex-col">
+                                <span class="mb-2 text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["CheckIn"]</span>
+                                <input class="border-0 border-b border-secondary-fixed-dim/50 bg-transparent p-2 focus:border-secondary-fixed-dim focus:ring-0" id="checkin" name="CheckInDate" min="@today" value="@selectedCheckInDate" onchange="calculatePrice()" type="date" required />
+                            </label>
+                            <label class="flex flex-col">
+                                <span class="mb-2 text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["CheckOut"]</span>
+                                <input class="border-0 border-b border-secondary-fixed-dim/50 bg-transparent p-2 focus:border-secondary-fixed-dim focus:ring-0" id="checkout" name="CheckOutDate" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" value="@selectedCheckOutDate" onchange="calculatePrice()" type="date" required />
+                            </label>
+                        </div>
+                        <label class="flex flex-col">
+                            <span class="mb-2 text-xs font-semibold uppercase tracking-[.15em] text-on-surface-variant">@Localizer["Guests"]</span>
+                            <select class="border-0 border-b border-secondary-fixed-dim/50 bg-transparent p-2 focus:border-secondary-fixed-dim focus:ring-0" name="GuestCount" required>
+                                @for (var guestCount = 1; guestCount <= 10; guestCount++)
+                                {
+                                    <option value="@guestCount">@guestCount @(guestCount == 1 ? Localizer["Guest"] : Localizer["Guests"])</option>
+                                }
+                            </select>
+                        </label>
+                        <div class="hairline-top flex flex-col space-y-3 pt-6" id="priceBreakdown">
+                            <div class="flex justify-between text-on-surface-variant">
+                                <span>@Model.NewPrice.ToString("N2") TL × <span id="nightCount">2</span> @Localizer["Nights"]</span>
+                                <span id="baseTotal">@((Model.NewPrice * 2).ToString("N2")) TL</span>
+                            </div>
+                            <div class="flex justify-between text-on-surface-variant"><span>@Localizer["TaxesAndFees"]</span><span>@Localizer["Included"]</span></div>
+                            <div class="hairline-top flex justify-between pt-4 font-detail text-2xl"><span>@Localizer["Total"]</span><span id="finalTotal">@((Model.NewPrice * 2).ToString("N2")) TL</span></div>
+                        </div>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <button class="w-full bg-primary-container px-6 py-4 text-xs font-semibold uppercase tracking-[.15em] text-on-primary transition-colors hover:bg-inverse-surface" type="submit">@Localizer["ReserveThisRoom"]</button>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Detail", "Rooms", new { id = Model.Id })" class="block w-full bg-primary-container px-6 py-4 text-center text-xs font-semibold uppercase tracking-[.15em] text-on-primary transition-colors hover:bg-inverse-surface">@Localizer["SignInToReserve"]</a>
+                        }
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    @if (Model.Images.Count > 0)
+    {
+        <div class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/95 opacity-0 transition-opacity duration-300" id="lightbox" role="dialog" aria-modal="true" aria-label="@Localizer["RoomPhotoGallery"]">
+            <button type="button" class="absolute right-6 top-6 z-50 text-on-primary hover:text-secondary-fixed-dim" onclick="closeLightbox()" aria-label="@Localizer["CloseGallery"]"><span class="material-symbols-outlined text-[32px]">close</span></button>
+            <div class="absolute left-6 top-6 z-50 text-xs font-semibold uppercase tracking-widest text-on-primary"><span id="lightbox-counter">1</span> / @Model.Images.Count</div>
+            <button type="button" class="absolute left-4 z-50 text-on-primary hover:text-secondary-fixed-dim md:left-12" onclick="changeImage(-1)" aria-label="@Localizer["PreviousPhoto"]"><span class="material-symbols-outlined text-[48px]">chevron_left</span></button>
+            <button type="button" class="absolute right-4 z-50 text-on-primary hover:text-secondary-fixed-dim md:right-12" onclick="changeImage(1)" aria-label="@Localizer["NextPhoto"]"><span class="material-symbols-outlined text-[48px]">chevron_right</span></button>
+            <div class="flex h-full max-h-[80vh] w-full max-w-6xl items-center justify-center p-4"><img alt="@Localizer["RoomGallery"]" class="max-h-full max-w-full object-contain shadow-2xl" id="lightbox-img" src="" /></div>
+        </div>
+    }
+
+    <script>
+        const pricePerNight = @Model.NewPrice.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const currentLocale = @Html.Raw(JsonSerializer.Serialize(CultureInfo.CurrentCulture.Name));
+        const images = @Html.Raw(JsonSerializer.Serialize(imageUrls));
+        let currentImageIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const counter = document.getElementById('lightbox-counter');
+
+        function calculatePrice() {
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            const date1 = new Date(checkinInput.value + 'T00:00:00');
+            const date2 = new Date(checkoutInput.value + 'T00:00:00');
+            const diffDays = Math.round((date2 - date1) / 86400000);
+            checkoutInput.min = new Date(date1.getTime() + 86400000).toISOString().split('T')[0];
+
+            if (diffDays > 0) {
+                const total = diffDays * pricePerNight;
+                document.getElementById('nightCount').textContent = diffDays;
+                document.getElementById('baseTotal').textContent = total.toLocaleString(currentLocale, { minimumFractionDigits: 2 }) + ' TL';
+                document.getElementById('finalTotal').textContent = total.toLocaleString(currentLocale, { minimumFractionDigits: 2 }) + ' TL';
+            }
+        }
+
+        function openLightbox(index) {
+            if (!lightbox || images.length === 0) return;
+            currentImageIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+                document.body.classList.add('lightbox-active');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            if (!lightbox) return;
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.classList.remove('lightbox-active');
+            }, 300);
+        }
+
+        function changeImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            lightboxImg.src = images[currentImageIndex];
+            counter.textContent = currentImageIndex + 1;
+        }
+
+        document.addEventListener('keydown', event => {
+            if (!lightbox || lightbox.classList.contains('hidden')) return;
+            if (event.key === 'Escape') closeLightbox();
+            if (event.key === 'ArrowLeft') changeImage(-1);
+            if (event.key === 'ArrowRight') changeImage(1);
+        });
+
+        calculatePrice();
+    </script>
+</div>

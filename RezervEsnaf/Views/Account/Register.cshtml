@@ -1,0 +1,74 @@
+@model RezervEsnaf.Application.DTOs.Authentication.RegisterDto
+
+@{
+    ViewData["Title"] = Localizer["CreateAccount"];
+}
+
+<section class="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-6 py-16">
+    <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image:url('/Images/SANPA-Park-Hyatt-Aviara-Suite-Low_Res.max-1920x1920.jpg')"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/70"></div>
+
+    <div class="relative mx-auto grid w-full max-w-6xl overflow-hidden border border-sand/20 bg-[#191714]/95 shadow-2xl lg:grid-cols-[.9fr_1.1fr]">
+        <div class="hidden border-r border-sand/15 p-12 lg:flex lg:flex-col lg:justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[.24em] text-gold">@Localizer["AureliaMembership"]</p>
+                <h1 class="mt-6 font-display text-6xl leading-[.92]">@Localizer["RegistrationTitle"]</h1>
+                <p class="mt-6 max-w-sm leading-7 text-muted">@Localizer["RegistrationDescription"]</p>
+            </div>
+            <p class="text-sm text-sand">@Localizer["PasswordProtectionNotice"]</p>
+        </div>
+
+        <div class="p-7 sm:p-10 lg:p-12">
+            <p class="text-xs font-semibold uppercase tracking-[.22em] text-gold">@Localizer["CreateAccount"]</p>
+            <h2 class="mt-4 font-display text-4xl md:text-5xl">@Localizer["WelcomeToAurelia"]</h2>
+
+            <form asp-controller="Account" asp-action="Register" method="post" class="mt-9 space-y-5">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-sm leading-6 text-red-300"></div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["FirstName"]</span>
+                        <input asp-for="FirstName" autocomplete="given-name" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                        <span asp-validation-for="FirstName" class="mt-1 block text-xs text-red-300"></span>
+                    </label>
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["LastName"]</span>
+                        <input asp-for="LastName" autocomplete="family-name" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                        <span asp-validation-for="LastName" class="mt-1 block text-xs text-red-300"></span>
+                    </label>
+                </div>
+
+                <label class="block">
+                    <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["Email"]</span>
+                    <input asp-for="Email" autocomplete="email" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                    <span asp-validation-for="Email" class="mt-1 block text-xs text-red-300"></span>
+                </label>
+
+                <label class="block">
+                    <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["PhoneNumber"]</span>
+                    <input asp-for="PhoneNumber" autocomplete="tel" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                    <span asp-validation-for="PhoneNumber" class="mt-1 block text-xs text-red-300"></span>
+                </label>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["Password"]</span>
+                        <input asp-for="Password" autocomplete="new-password" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                        <span asp-validation-for="Password" class="mt-1 block text-xs text-red-300"></span>
+                    </label>
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-sand">@Localizer["ConfirmPassword"]</span>
+                        <input asp-for="ConfirmPassword" autocomplete="new-password" class="w-full border border-sand/25 bg-transparent px-4 py-3 outline-none transition focus:border-gold" />
+                        <span asp-validation-for="ConfirmPassword" class="mt-1 block text-xs text-red-300"></span>
+                    </label>
+                </div>
+
+                <p class="text-xs leading-5 text-muted">@Localizer["PasswordRequirements"]</p>
+                <button type="submit" class="w-full bg-gold px-6 py-4 font-semibold text-ink transition hover:bg-sand">@Localizer["CreateAccount"]</button>
+            </form>
+
+            <p class="mt-7 text-center text-sm text-muted">@Localizer["AlreadyHaveAccount"] <a asp-controller="Account" asp-action="Login" class="font-semibold text-gold hover:text-sand">@Localizer["SignIn"]</a></p>
+        </div>
+    </div>
+</section>

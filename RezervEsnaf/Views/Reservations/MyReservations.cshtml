@@ -1,0 +1,90 @@
+@using RezervEsnaf.Domain.Enums
+@model IReadOnlyList<RezervEsnaf.Application.DTOs.Reservations.MyReservationListDto>
+
+@{
+    ViewData["Title"] = Localizer["MyReservations"];
+}
+
+<section class="min-h-[calc(100svh-5rem)] px-6 py-16 md:py-24">
+    <div class="mx-auto max-w-6xl">
+        @if (TempData["ReservationSuccess"] is string reservationSuccess)
+        {
+            <div class="mb-8 border border-emerald-400/40 bg-emerald-400/10 px-5 py-4 text-emerald-300" role="status">@reservationSuccess</div>
+        }
+
+        <div class="grid gap-6 border-b border-sand/20 pb-10 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[.24em] text-gold">@Localizer["YourStays"]</p>
+                <h1 class="mt-5 font-display text-5xl leading-none md:text-7xl">@Localizer["MyReservations"]</h1>
+                <p class="mt-5 max-w-2xl leading-7 text-muted">@Localizer["ReservationsDescription"]</p>
+            </div>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="rezervasyon" class="bg-gold px-6 py-3 text-center font-semibold text-ink hover:bg-sand">@Localizer["FindARoom"]</a>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="mt-12 border border-sand/20 bg-[#191714] px-6 py-20 text-center">
+                <p class="font-display text-4xl">@Localizer["NoReservationsYet"]</p>
+                <p class="mx-auto mt-4 max-w-lg leading-7 text-muted">@Localizer["NoReservationsDescription"]</p>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="rezervasyon" class="mt-8 inline-block border border-gold px-6 py-3 font-semibold text-gold hover:bg-gold hover:text-ink">@Localizer["ExploreAvailableRooms"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="mt-12 space-y-7">
+                @foreach (var reservation in Model)
+                {
+                    var statusClasses = reservation.Status switch
+                    {
+                        ReservationStatus.Confirmed => "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
+                        ReservationStatus.Cancelled => "border-red-400/40 bg-red-400/10 text-red-300",
+                        _ => "border-amber-300/40 bg-amber-300/10 text-amber-200"
+                    };
+
+                    <article class="overflow-hidden border border-sand/20 bg-[#191714] shadow-xl shadow-black/20">
+                        <div class="grid gap-6 border-b border-sand/15 p-6 md:grid-cols-[1fr_auto] md:items-start md:p-8">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <span class="border px-3 py-1 text-xs font-semibold uppercase tracking-[.15em] @statusClasses">@Localizer[reservation.Status.ToString()]</span>
+                                    <span class="text-xs uppercase tracking-[.16em] text-muted">@Localizer["Reservation"] @reservation.ReservationCode</span>
+                                </div>
+                                <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+                                    <div>
+                                        <p class="text-xs uppercase tracking-[.16em] text-gold">@Localizer["CheckIn"]</p>
+                                        <p class="mt-1 font-display text-2xl">@reservation.CheckInDate.ToString("dd MMM yyyy")</p>
+                                    </div>
+                                    <span class="hidden text-sand/40 sm:block">→</span>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-[.16em] text-gold">@Localizer["CheckOut"]</p>
+                                        <p class="mt-1 font-display text-2xl">@reservation.CheckOutDate.ToString("dd MMM yyyy")</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-[.16em] text-gold">@Localizer["Duration"]</p>
+                                        <p class="mt-1 font-display text-2xl">@reservation.NightCount @(reservation.NightCount == 1 ? Localizer["Night"] : Localizer["Nights"])</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="md:text-right">
+                                <p class="text-xs uppercase tracking-[.16em] text-muted">@Localizer["Total"]</p>
+                                <p class="mt-2 font-display text-4xl text-gold">@reservation.TotalPrice.ToString("N2") TL</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 p-6 md:p-8">
+                            @foreach (var room in reservation.Rooms)
+                            {
+                                <div class="grid gap-3 border border-sand/10 bg-ink/50 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-[.16em] text-gold">@room.RoomTypeName · @Localizer["Room"] @room.RoomNumber</p>
+                                        <h2 class="mt-2 font-display text-3xl">@room.RoomName</h2>
+                                    </div>
+                                    <p class="text-sm text-sand"><strong class="font-display text-2xl font-semibold text-ivory">@room.PricePerNight.ToString("N2") TL</strong> / @Localizer["Night"]</p>
+                                </div>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
