@@ -18,5 +18,7 @@ public class MyReservationListDto
 
     public ReservationStatus Status { get; set; }
 
+    public DateTime? PaymentExpiresAt { get; set; }
+
     public IReadOnlyList<MyReservationRoomDto> Rooms { get; set; } = [];
 }

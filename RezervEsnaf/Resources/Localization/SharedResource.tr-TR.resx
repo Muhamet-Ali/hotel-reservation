@@ -239,4 +239,19 @@
   <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>{0} alanı en fazla {1} karakter olmalıdır.</value></data>
   <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>{0} alanı {2} ile {1} karakter arasında olmalıdır.</value></data>
   <data name="Passwords do not match." xml:space="preserve"><value>Parolalar eşleşmiyor.</value></data>
+  <data name="ReservationCancelled" xml:space="preserve"><value>Rezervasyonunuz başarıyla iptal edildi.</value></data>
+  <data name="ReservationCouldNotBeCancelled" xml:space="preserve"><value>Rezervasyon iptal edilemedi.</value></data>
+  <data name="CancelReservation" xml:space="preserve"><value>Rezervasyonu iptal et</value></data>
+  <data name="CancelReservationConfirmation" xml:space="preserve"><value>Bu rezervasyonu iptal etmek istediğinizden emin misiniz?</value></data>
+  <data name="SecurePayment" xml:space="preserve"><value>Güvenli ödeme</value></data>
+  <data name="ReservationSummary" xml:space="preserve"><value>Rezervasyon özeti</value></data>
+  <data name="AmountToPay" xml:space="preserve"><value>Ödenecek tutar</value></data>
+  <data name="SandboxPaymentWarning" xml:space="preserve"><value>Yalnızca Sandbox test ödemesidir. Gerçek ödeme alınmaz. Gerçek kart kullanmayın.</value></data>
+  <data name="PaymentCouldNotBeStarted" xml:space="preserve"><value>Ödeme başlatılamadı. Rezervasyonu kontrol edip tekrar deneyin.</value></data>
+  <data name="PaymentSuccessful" xml:space="preserve"><value>Ödeme başarılı</value></data>
+  <data name="PaymentFailed" xml:space="preserve"><value>Ödeme başarısız</value></data>
+  <data name="ReservationConfirmed" xml:space="preserve"><value>Rezervasyonunuz onaylandı.</value></data>
+  <data name="PaymentFailedDescription" xml:space="preserve"><value>Ödemeniz doğrulanamadı.</value></data>
+  <data name="BackToMyReservations" xml:space="preserve"><value>Rezervasyonlarıma dön</value></data>
+  <data name="PayNow" xml:space="preserve"><value>Şimdi öde</value></data>
 </root>

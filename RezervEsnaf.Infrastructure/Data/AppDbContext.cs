@@ -116,6 +116,28 @@ public class AppDbContext : IdentityDbContext<AppUser>
             .Property(payment => payment.Amount)
             .HasPrecision(18, 2);
 
+        modelBuilder.Entity<Payment>()
+            .Property(payment => payment.Token)
+            .HasMaxLength(200);
+
+        modelBuilder.Entity<Payment>()
+            .Property(payment => payment.ConversationId)
+            .HasMaxLength(100);
+
+        modelBuilder.Entity<Payment>()
+            .Property(payment => payment.TransactionNumber)
+            .HasMaxLength(100);
+
+        modelBuilder.Entity<Payment>()
+            .HasIndex(payment => payment.Token)
+            .IsUnique()
+            .HasFilter("[Token] <> N''");
+
+        modelBuilder.Entity<Payment>()
+            .HasIndex(payment => payment.ReservationId)
+            .IsUnique()
+            .HasFilter("[Status] = 2");
+
         modelBuilder.Entity<Room>()
             .HasOne(room => room.RoomType)
             .WithMany(roomType => roomType.Rooms)

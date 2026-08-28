@@ -14,6 +14,8 @@ using RezervEsnaf.Infrastructure.Identity;
 using RezervEsnaf.Infrastructure.Options;
 using RezervEsnaf.Services;
 using RezervEsnaf.Localization;
+using RezervEsnaf.Application.Interfaces.Payments;
+using RezervEsnaf.Infrastructure.Payments.Iyzico;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -106,6 +108,17 @@ builder.Services.Configure<DeepLOptions>(
     builder.Configuration.GetSection(DeepLOptions.SectionName));
 builder.Services.AddScoped<ITranslationService, DeepLTranslationService>();
 builder.Services.AddScoped<IRoomImageStorage, RoomImageStorage>();
+builder.Services.AddOptions<IyzicoSettings>()
+    .Bind(builder.Configuration.GetSection(IyzicoSettings.SectionName))
+    .Validate(settings => !string.IsNullOrWhiteSpace(settings.ApiKey), "Iyzico Sandbox ApiKey is missing.")
+    .Validate(settings => !string.IsNullOrWhiteSpace(settings.SecretKey), "Iyzico Sandbox SecretKey is missing.")
+    .Validate(settings => Uri.TryCreate(settings.BaseUrl, UriKind.Absolute, out var uri)
+        && uri.Scheme == Uri.UriSchemeHttps
+        && string.Equals(uri.Host, "sandbox-api.iyzipay.com", StringComparison.OrdinalIgnoreCase),
+        "Iyzico BaseUrl must be the HTTPS Sandbox endpoint.")
+    .ValidateOnStart();
+builder.Services.AddScoped<IPaymentGateway, IyzicoPaymentGateway>();
+
 
 var app = builder.Build();
 

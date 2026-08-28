@@ -1,0 +1,27 @@
+@model RezervEsnaf.Application.DTOs.Payments.PaymentInitializationResultDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RezervEsnaf.Localization.SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["SecurePayment"];
+    var reservation = Model.Reservation!;
+}
+
+<main class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <section class="rounded-3xl border border-white/10 bg-surface-container p-8">
+            <p class="text-sm uppercase tracking-[0.25em] text-gold">@Localizer["ReservationSummary"]</p>
+            <h1 class="mt-3 font-display text-4xl text-ivory">@reservation.ReservationCode</h1>
+            <dl class="mt-8 space-y-4 text-sand">
+                <div><dt class="text-xs uppercase tracking-wider text-muted">@Localizer["Rooms"]</dt><dd>@string.Join(", ", reservation.Rooms)</dd></div>
+                <div><dt class="text-xs uppercase tracking-wider text-muted">@Localizer["CheckIn"]</dt><dd>@reservation.CheckInDate.ToString("d")</dd></div>
+                <div><dt class="text-xs uppercase tracking-wider text-muted">@Localizer["CheckOut"]</dt><dd>@reservation.CheckOutDate.ToString("d")</dd></div>
+                <div class="border-t border-white/10 pt-4"><dt class="text-xs uppercase tracking-wider text-muted">@Localizer["AmountToPay"]</dt><dd class="mt-2 font-display text-4xl text-gold">@reservation.TotalPrice.ToString("N2") TL</dd></div>
+            </dl>
+            <p class="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-100">@Localizer["SandboxPaymentWarning"]</p>
+        </section>
+        <section class="rounded-3xl bg-white p-5 text-slate-900 shadow-2xl">
+            <h2 class="mb-4 text-xl font-semibold">@Localizer["SecurePayment"]</h2>
+            @* This HTML is rendered only from the authenticated iyzico Sandbox SDK response. *@
+            @Html.Raw(Model.CheckoutFormContent)
+        </section>
+    </div>
+</main>

@@ -39,6 +39,7 @@ public class ReservationService : IReservationService
                     (reservation.CheckOutDate.Date - reservation.CheckInDate.Date).Days),
                 TotalPrice = reservation.TotalPrice,
                 Status = reservation.Status,
+                PaymentExpiresAt = reservation.PaymentExpiresAt,
                 Rooms = reservation.ReservationRooms
                     .OrderBy(reservationRoom => reservationRoom.Room.RoomNumber)
                     .Select(reservationRoom => new MyReservationRoomDto
@@ -116,6 +117,75 @@ public class ReservationService : IReservationService
             TotalPrice = reservation.TotalPrice,
             Status = reservation.Status
         };
+    }
+
+    public async Task<bool> CancelReservationAsync(
+        int reservationId,
+        string userId,
+        CancellationToken cancellationToken = default)
+    {
+        if (reservationId <= 0 || string.IsNullOrWhiteSpace(userId))
+        {
+            return false;
+        }
+
+        return await _reservationRepository.CancelByIdAndUserIdAsync(
+            reservationId,
+            userId,
+            cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<AdminReservationListDto>> GetAllForAdminAsync(
+        AdminReservationFilterDto filter,
+        CancellationToken cancellationToken = default)
+    {
+        var reservations = await _reservationRepository.GetAllForAdminAsync(
+            filter,
+            cancellationToken);
+
+        return reservations
+            .Select(reservation => new AdminReservationListDto
+            {
+                Id = reservation.Id,
+                ReservationCode = reservation.ReservationCode,
+                CustomerName = $"{reservation.User.FirstName} {reservation.User.LastName}".Trim(),
+                CustomerEmail = reservation.User.Email ?? string.Empty,
+                CustomerPhoneNumber = reservation.User.PhoneNumber,
+                CheckInDate = reservation.CheckInDate,
+                CheckOutDate = reservation.CheckOutDate,
+                GuestCount = reservation.GuestCount,
+                NightCount = Math.Max(
+                    0,
+                    (reservation.CheckOutDate.Date - reservation.CheckInDate.Date).Days),
+                TotalPrice = reservation.TotalPrice,
+                Status = reservation.Status,
+                CreatedAt = reservation.CreatedAt,
+                Rooms = reservation.ReservationRooms
+                    .OrderBy(reservationRoom => reservationRoom.Room.RoomNumber)
+                    .Select(reservationRoom => new MyReservationRoomDto
+                    {
+                        RoomName = reservationRoom.Room.Name,
+                        RoomNumber = reservationRoom.Room.RoomNumber,
+                        RoomTypeName = reservationRoom.Room.RoomType.Name,
+                        PricePerNight = reservationRoom.PricePerNight
+                    })
+                    .ToList()
+            })
+            .ToList();
+    }
+
+    public async Task<bool> CancelReservationForAdminAsync(
+        int reservationId,
+        CancellationToken cancellationToken = default)
+    {
+        if (reservationId <= 0)
+        {
+            return false;
+        }
+
+        return await _reservationRepository.CancelByIdForAdminAsync(
+            reservationId,
+            cancellationToken);
     }
 
     private static string CreateReservationCode()

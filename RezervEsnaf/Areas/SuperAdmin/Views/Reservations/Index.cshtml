@@ -1,0 +1,155 @@
+@using RezervEsnaf.Domain.Enums
+@model RezervEsnaf.Areas.SuperAdmin.Models.AdminReservationsViewModel
+
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+
+<div class="mx-auto max-w-7xl">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-700">Rezervasyon yönetimi</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-950">Tüm Rezervasyonlar</h2>
+        <p class="mt-2 text-sm text-slate-500">Rezervasyonları inceleyebilir, filtreleyebilir ve kurallara uygun kayıtları iptal edebilirsiniz.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700" role="status">@successMessage</div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert">@errorMessage</div>
+    }
+
+    <form asp-action="Index" method="get" class="mt-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+        <div asp-validation-summary="All" class="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 empty:hidden"></div>
+
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+            <div class="xl:col-span-2">
+                <label for="SearchTerm" class="mb-2 block text-sm font-semibold text-slate-700">Kod, müşteri veya e-posta</label>
+                <input id="SearchTerm" name="SearchTerm" value="@Model.Filter.SearchTerm" maxlength="100"
+                       class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100" />
+            </div>
+
+            <div>
+                <label for="RoomNumber" class="mb-2 block text-sm font-semibold text-slate-700">Oda numarası</label>
+                <input id="RoomNumber" name="RoomNumber" value="@Model.Filter.RoomNumber" maxlength="20"
+                       class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100" />
+            </div>
+
+            <div>
+                <label for="Status" class="mb-2 block text-sm font-semibold text-slate-700">Durum</label>
+                <select id="Status" name="Status" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm">
+                    <option value="">Tümü</option>
+                    @foreach (var status in Enum.GetValues<ReservationStatus>())
+                    {
+                        <option value="@status" selected="@(Model.Filter.Status == status)">@status</option>
+                    }
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 xl:col-span-1">
+                <div>
+                    <label for="CheckInFrom" class="mb-2 block text-sm font-semibold text-slate-700">Giriş başlangıç</label>
+                    <input id="CheckInFrom" name="CheckInFrom" type="date"
+                           value="@Model.Filter.CheckInFrom?.ToString("yyyy-MM-dd")"
+                           class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" />
+                </div>
+                <div>
+                    <label for="CheckInTo" class="mb-2 block text-sm font-semibold text-slate-700">Giriş bitiş</label>
+                    <input id="CheckInTo" name="CheckInTo" type="date"
+                           value="@Model.Filter.CheckInTo?.ToString("yyyy-MM-dd")"
+                           class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" />
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-end gap-3 border-t border-slate-100 pt-5">
+            <a asp-action="Index" class="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Filtreleri temizle</a>
+            <button type="submit" class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">Filtrele</button>
+        </div>
+    </form>
+
+    <div class="mt-7 space-y-5">
+        @if (Model.Reservations.Count == 0)
+        {
+            <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-panel">
+                <h3 class="font-semibold text-slate-900">Rezervasyon bulunamadı</h3>
+                <p class="mt-2 text-sm text-slate-500">Filtreleri değiştirerek tekrar deneyebilirsiniz.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var reservation in Model.Reservations)
+            {
+                var statusClasses = reservation.Status switch
+                {
+                    ReservationStatus.Confirmed => "bg-emerald-100 text-emerald-700",
+                    ReservationStatus.Cancelled => "bg-red-100 text-red-700",
+                    _ => "bg-amber-100 text-amber-800"
+                };
+                var statusText = reservation.Status switch
+                {
+                    ReservationStatus.Confirmed => "Onaylandı",
+                    ReservationStatus.Cancelled => "İptal edildi",
+                    _ => "Bekliyor"
+                };
+
+                <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+                    <div class="grid gap-5 border-b border-slate-100 p-6 lg:grid-cols-[1.2fr_1fr_auto] lg:items-start">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="rounded-lg px-3 py-1 text-xs font-bold uppercase @statusClasses">@statusText</span>
+                                <span class="font-mono text-sm font-semibold text-slate-600">@reservation.ReservationCode</span>
+                            </div>
+                            <h3 class="mt-4 text-lg font-bold text-slate-950">@reservation.CustomerName</h3>
+                            <p class="mt-1 text-sm text-slate-500">@reservation.CustomerEmail</p>
+                            @if (!string.IsNullOrWhiteSpace(reservation.CustomerPhoneNumber))
+                            {
+                                <p class="mt-1 text-sm text-slate-500">@reservation.CustomerPhoneNumber</p>
+                            }
+                        </div>
+
+                        <dl class="grid grid-cols-2 gap-4 text-sm">
+                            <div><dt class="text-slate-400">Check-in</dt><dd class="mt-1 font-semibold">@reservation.CheckInDate.ToString("dd.MM.yyyy")</dd></div>
+                            <div><dt class="text-slate-400">Check-out</dt><dd class="mt-1 font-semibold">@reservation.CheckOutDate.ToString("dd.MM.yyyy")</dd></div>
+                            <div><dt class="text-slate-400">Misafir</dt><dd class="mt-1 font-semibold">@reservation.GuestCount</dd></div>
+                            <div><dt class="text-slate-400">Süre</dt><dd class="mt-1 font-semibold">@reservation.NightCount gece</dd></div>
+                        </dl>
+
+                        <div class="lg:text-right">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Toplam</p>
+                            <p class="mt-2 text-2xl font-bold text-slate-950">@reservation.TotalPrice.ToString("N2") TL</p>
+                            <p class="mt-2 text-xs text-slate-400">Oluşturma: @reservation.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+
+                            @if (reservation.Status != ReservationStatus.Cancelled
+                                 && reservation.CheckInDate.Date > DateTime.Today)
+                            {
+                                <form asp-action="Cancel" method="post" class="mt-4">
+                                    <input type="hidden" name="id" value="@reservation.Id" />
+                                    <button type="submit"
+                                            onclick="return confirm('Bu rezervasyonu iptal etmek istediğinizden emin misiniz?')"
+                                            class="rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">
+                                        Rezervasyonu iptal et
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="grid gap-3 p-6 md:grid-cols-2 xl:grid-cols-3">
+                        @foreach (var room in reservation.Rooms)
+                        {
+                            <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">@room.RoomTypeName · Oda @room.RoomNumber</p>
+                                <p class="mt-2 font-bold text-slate-900">@room.RoomName</p>
+                                <p class="mt-1 text-sm text-slate-500">@room.PricePerNight.ToString("N2") TL / gece</p>
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        }
+    </div>
+</div>

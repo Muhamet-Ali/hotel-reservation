@@ -1,0 +1,164 @@
+@{
+    ViewData["Title"] = "Satış Raporları";
+}
+
+@* Geçici demo ekranıdır. Bu sayfadaki tüm değerler sabittir. *@
+<div class="mx-auto max-w-7xl space-y-7">
+    <section class="overflow-hidden rounded-3xl bg-slate-950 px-6 py-8 text-white shadow-xl sm:px-8 lg:px-10">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[.24em] text-amber-400">2026 Satış Performansı</p>
+                <h2 class="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">Güçlü doluluk, yükselen gelir ve sağlıklı doğrudan satış büyümesi.</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-300">Aurelia Hotel'in son altı aylık ticari performansına genel bakış.</p>
+            </div>
+            <div class="shrink-0 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Yıllık gelir hedefi</p>
+                <div class="mt-2 flex items-end gap-3">
+                    <strong class="text-3xl">%84</strong>
+                    <span class="pb-1 text-sm text-emerald-400">Hedefe yakın</span>
+                </div>
+                <div class="mt-3 h-2 w-56 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-[84%] rounded-full bg-amber-400"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Temel satış göstergeleri">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+            <div class="flex items-start justify-between gap-4">
+                <p class="text-sm font-semibold text-slate-500">Toplam gelir</p>
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">+%18,4</span>
+            </div>
+            <p class="mt-4 text-3xl font-bold tracking-tight text-slate-950">₺1.284.600</p>
+            <p class="mt-2 text-xs text-slate-400">Önceki döneme göre ₺199.400 artış</p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+            <div class="flex items-start justify-between gap-4">
+                <p class="text-sm font-semibold text-slate-500">Doluluk oranı</p>
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">+%7,2</span>
+            </div>
+            <p class="mt-4 text-3xl font-bold tracking-tight text-slate-950">%78</p>
+            <p class="mt-2 text-xs text-slate-400">Sektör hedefinin 6 puan üzerinde</p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+            <div class="flex items-start justify-between gap-4">
+                <p class="text-sm font-semibold text-slate-500">Ort. gecelik fiyat</p>
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">+%12,1</span>
+            </div>
+            <p class="mt-4 text-3xl font-bold tracking-tight text-slate-950">₺4.250</p>
+            <p class="mt-2 text-xs text-slate-400">Premium oda satışları yükseliyor</p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+            <div class="flex items-start justify-between gap-4">
+                <p class="text-sm font-semibold text-slate-500">Rezervasyon</p>
+                <span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">326 satış</span>
+            </div>
+            <p class="mt-4 text-3xl font-bold tracking-tight text-slate-950">1.148 gece</p>
+            <p class="mt-2 text-xs text-slate-400">Ortalama konaklama 3,5 gece</p>
+        </article>
+    </section>
+
+    <section class="grid gap-6 xl:grid-cols-[1.65fr_1fr]">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel sm:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <p class="text-sm font-bold text-slate-950">Aylık gelir gelişimi</p>
+                    <p class="mt-1 text-xs text-slate-400">Ocak–Haziran 2026 · Bin TL</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-semibold text-slate-500">
+                    <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>Gerçekleşen</span>
+                    <span class="flex items-center gap-2"><span class="h-0.5 w-5 bg-slate-300"></span>Hedef</span>
+                </div>
+            </div>
+
+            <div class="mt-7 overflow-x-auto">
+                <svg viewBox="0 0 760 300" class="min-w-[620px]" role="img" aria-labelledby="revenue-title revenue-desc">
+                    <title id="revenue-title">Son altı aylık gelir grafiği</title>
+                    <desc id="revenue-desc">Gelir Ocak ayında 148 bin TL'den Haziran ayında 284 bin TL'ye yükselmiştir.</desc>
+                    <g stroke="#e2e8f0" stroke-width="1">
+                        <line x1="60" y1="30" x2="730" y2="30" /><line x1="60" y1="90" x2="730" y2="90" />
+                        <line x1="60" y1="150" x2="730" y2="150" /><line x1="60" y1="210" x2="730" y2="210" />
+                        <line x1="60" y1="260" x2="730" y2="260" />
+                    </g>
+                    <g fill="#94a3b8" font-size="12" font-family="Arial, sans-serif">
+                        <text x="20" y="34">300</text><text x="20" y="94">240</text><text x="20" y="154">180</text><text x="20" y="214">120</text>
+                        <text x="55" y="285">Oca</text><text x="185" y="285">Şub</text><text x="315" y="285">Mar</text>
+                        <text x="445" y="285">Nis</text><text x="575" y="285">May</text><text x="705" y="285">Haz</text>
+                    </g>
+                    <path d="M60 192 L190 174 L320 155 L450 132 L580 105 L720 72" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7" />
+                    <path d="M60 182 L190 166 L320 139 L450 112 L580 78 L720 46 L720 260 L60 260 Z" fill="url(#revenueArea)" />
+                    <path d="M60 182 L190 166 L320 139 L450 112 L580 78 L720 46" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <defs><linearGradient id="revenueArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28" /><stop offset="1" stop-color="#f59e0b" stop-opacity=".02" /></linearGradient></defs>
+                    <g fill="#fff" stroke="#d97706" stroke-width="3">
+                        <circle cx="60" cy="182" r="5" /><circle cx="190" cy="166" r="5" /><circle cx="320" cy="139" r="5" />
+                        <circle cx="450" cy="112" r="5" /><circle cx="580" cy="78" r="5" /><circle cx="720" cy="46" r="5" />
+                    </g>
+                    <g fill="#0f172a" font-size="12" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">
+                        <text x="60" y="168">148</text><text x="190" y="152">164</text><text x="320" y="125">191</text>
+                        <text x="450" y="98">218</text><text x="580" y="64">252</text><text x="700" y="32">284</text>
+                    </g>
+                </svg>
+            </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel sm:p-7">
+            <p class="text-sm font-bold text-slate-950">Satış kanalları</p>
+            <p class="mt-1 text-xs text-slate-400">Rezervasyon payı</p>
+            <div class="mt-7 flex flex-col items-center gap-8 sm:flex-row xl:flex-col">
+                <div class="relative grid h-48 w-48 shrink-0 place-items-center rounded-full"
+                     style="background: conic-gradient(#0f172a 0 46%, #d97706 46% 76%, #38bdf8 76% 91%, #cbd5e1 91% 100%);">
+                    <div class="grid h-28 w-28 place-items-center rounded-full bg-white text-center">
+                        <div><strong class="block text-2xl text-slate-950">326</strong><span class="text-xs text-slate-400">rezervasyon</span></div>
+                    </div>
+                </div>
+                <div class="w-full space-y-4 text-sm">
+                    <div class="flex items-center justify-between"><span class="flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-full bg-slate-900"></i>Doğrudan web</span><strong>%46</strong></div>
+                    <div class="flex items-center justify-between"><span class="flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-full bg-amber-600"></i>Online acenteler</span><strong>%30</strong></div>
+                    <div class="flex items-center justify-between"><span class="flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-full bg-sky-400"></i>Kurumsal</span><strong>%15</strong></div>
+                    <div class="flex items-center justify-between"><span class="flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-full bg-slate-300"></i>Telefon</span><strong>%9</strong></div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-2">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div><p class="text-sm font-bold text-slate-950">Oda türüne göre gelir</p><p class="mt-1 text-xs text-slate-400">Toplam gelire katkı</p></div>
+                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">Premium lider</span>
+            </div>
+            <div class="mt-7 space-y-5">
+                <div><div class="flex justify-between text-sm"><span class="font-semibold">Premium Suite</span><strong>₺462.500</strong></div><div class="mt-2 h-3 rounded-full bg-slate-100"><div class="h-full w-[92%] rounded-full bg-slate-900"></div></div></div>
+                <div><div class="flex justify-between text-sm"><span class="font-semibold">Deluxe Room</span><strong>₺354.800</strong></div><div class="mt-2 h-3 rounded-full bg-slate-100"><div class="h-full w-[71%] rounded-full bg-amber-500"></div></div></div>
+                <div><div class="flex justify-between text-sm"><span class="font-semibold">Courtyard Suite</span><strong>₺287.200</strong></div><div class="mt-2 h-3 rounded-full bg-slate-100"><div class="h-full w-[57%] rounded-full bg-sky-500"></div></div></div>
+                <div><div class="flex justify-between text-sm"><span class="font-semibold">Superior Room</span><strong>₺180.100</strong></div><div class="mt-2 h-3 rounded-full bg-slate-100"><div class="h-full w-[36%] rounded-full bg-slate-400"></div></div></div>
+            </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel sm:p-7">
+            <p class="text-sm font-bold text-slate-950">Aylık doluluk</p>
+            <p class="mt-1 text-xs text-slate-400">Satılabilir oda kapasitesinin kullanımı</p>
+            <div class="mt-7 flex h-56 items-end justify-between gap-3 border-b border-slate-200 px-2">
+                @{ var occupancy = new[] { ("Oca", 61), ("Şub", 65), ("Mar", 69), ("Nis", 74), ("May", 82), ("Haz", 88) }; }
+                @foreach (var month in occupancy)
+                {
+                    <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                        <span class="text-xs font-bold text-slate-700">%@month.Item2</span>
+                        <div class="w-full max-w-12 rounded-t-lg bg-gradient-to-t from-slate-900 to-amber-500" style="height: @(month.Item2)%"></div>
+                        <span class="pb-3 text-xs text-slate-400">@month.Item1</span>
+                    </div>
+                }
+            </div>
+        </article>
+    </section>
+
+    <section class="grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-emerald-200 bg-emerald-50 p-6"><p class="text-xs font-bold uppercase tracking-wider text-emerald-700">En güçlü sinyal</p><p class="mt-3 text-lg font-bold text-emerald-950">Doğrudan satış payı %46'ya ulaştı.</p><p class="mt-2 text-sm leading-6 text-emerald-800">Daha düşük komisyon maliyeti ve daha güçlü müşteri ilişkisi.</p></article>
+        <article class="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p class="text-xs font-bold uppercase tracking-wider text-amber-700">Büyüme fırsatı</p><p class="mt-3 text-lg font-bold text-amber-950">Premium Suite talebi öne çıkıyor.</p><p class="mt-2 text-sm leading-6 text-amber-800">Toplam gelirin %36'sı en yüksek segmentten geliyor.</p></article>
+        <article class="rounded-2xl border border-sky-200 bg-sky-50 p-6"><p class="text-xs font-bold uppercase tracking-wider text-sky-700">Sezon görünümü</p><p class="mt-3 text-lg font-bold text-sky-950">Yaz dönemi rezervasyon ivmesi güçlü.</p><p class="mt-2 text-sm leading-6 text-sky-800">Haziran doluluğu %88 ile dönem zirvesine ulaştı.</p></article>
+    </section>
+</div>

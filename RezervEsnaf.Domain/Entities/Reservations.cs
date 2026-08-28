@@ -23,6 +23,8 @@ namespace RezervEsnaf.Domain.Entities
 
         public ReservationStatus Status { get; set; } = ReservationStatus.Pending;
 
+        public DateTime? PaymentExpiresAt { get; set; }
+
         public string ReservationCode { get; set; } = string.Empty;
 
 

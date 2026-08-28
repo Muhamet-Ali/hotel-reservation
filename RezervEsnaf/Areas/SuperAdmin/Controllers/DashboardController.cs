@@ -13,4 +13,10 @@ public class DashboardController : Controller
     {
         return View();
     }
+
+    [HttpGet]
+    public IActionResult Reports()
+    {
+        return View();
+    }
 }

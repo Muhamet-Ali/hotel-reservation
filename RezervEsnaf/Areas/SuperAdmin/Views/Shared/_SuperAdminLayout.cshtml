@@ -78,10 +78,13 @@
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100" aria-hidden="true">◇</span>
                     Oda Türleri
                 </span>
-                <span class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-400">
+                <a asp-area="SuperAdmin"
+                   asp-controller="Reservations"
+                   asp-action="Index"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100" aria-hidden="true">▣</span>
                     Rezervasyonlar
-                </span>
+                </a>
             </div>
 
             <p class="mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Sistem</p>
@@ -95,10 +98,13 @@
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100" aria-hidden="true">♙</span>
                     Personel
                 </span>
-                <span class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-400">
+                <a asp-area="SuperAdmin"
+                   asp-controller="Dashboard"
+                   asp-action="Reports"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100" aria-hidden="true">↗</span>
                     Raporlar
-                </span>
+                </a>
             </div>
         </nav>
 

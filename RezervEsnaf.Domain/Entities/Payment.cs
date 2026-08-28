@@ -12,6 +12,10 @@ public class Payment : BaseEntity
 
     public string TransactionNumber { get; set; } = string.Empty;
 
+    public string Token { get; set; } = string.Empty;
+
+    public string ConversationId { get; set; } = string.Empty;
+
     public DateTime PaymentDate { get; set; }
 
     public Reservations Reservation { get; set; } = null!;

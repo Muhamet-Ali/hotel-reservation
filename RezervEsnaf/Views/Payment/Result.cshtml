@@ -1,0 +1,24 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RezervEsnaf.Localization.SharedResource> Localizer
+@{
+    var success = ViewData["Success"] as bool? == true;
+    var reservationCode = ViewData["ReservationCode"] as string;
+    ViewData["Title"] = success ? Localizer["PaymentSuccessful"] : Localizer["PaymentFailed"];
+}
+
+<main class="mx-auto max-w-3xl px-6 py-24 text-center">
+    <section class="rounded-3xl border border-white/10 bg-surface-container p-10">
+        <p class="text-sm uppercase tracking-[0.25em] @(success ? "text-emerald-300" : "text-red-300")">
+            @(success ? Localizer["PaymentSuccessful"] : Localizer["PaymentFailed"])
+        </p>
+        <h1 class="mt-4 font-display text-5xl text-ivory">
+            @(success ? Localizer["ReservationConfirmed"] : Localizer["PaymentFailedDescription"])
+        </h1>
+        @if (!string.IsNullOrWhiteSpace(reservationCode))
+        {
+            <p class="mt-5 text-sand">@Localizer["Reservation"]: @reservationCode</p>
+        }
+        <a asp-controller="Reservations" asp-action="MyReservations" class="mt-8 inline-flex rounded-full bg-gold px-7 py-3 font-semibold text-slate-950">
+            @Localizer["BackToMyReservations"]
+        </a>
+    </section>
+</main>
